@@ -392,7 +392,7 @@ export default function Home() {
               <div className="section-number">02</div>
               <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
                 <div className="container project-scroll-area" style={{ paddingBottom: 'var(--space-8)' }}>
-                  <motion.div variants={childVariants} style={{ textAlign: 'center', marginTop: 'var(--space-6)', marginBottom: 'var(--space-4)' }}>
+                  <motion.div variants={childVariants} style={{ textAlign: 'center', marginTop: 'var(--space-2)', marginBottom: 'var(--space-4)' }}>
                     <h2 className="title section-title glitch-title" data-text="PROJECT ARCHIVES" style={{ marginBottom: 0 }}>PROJECT ARCHIVES</h2>
                     <p className="label label-muted">DEEP DIVE ENGINEERING CASE STUDIES</p>
                   </motion.div>
