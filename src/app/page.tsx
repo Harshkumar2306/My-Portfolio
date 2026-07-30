@@ -377,7 +377,7 @@ export default function Home() {
                       <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What do I actually build?</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                         <p>Honestly? The hard stuff. And that&apos;s exactly how I like it.</p>
-                        <p>Whether it&apos;s training 50-million parameter PyTorch models to classify marine life, engineering zero-trust offline payment escrows, or deploying decentralized real-time meshes capable of supporting hundreds of concurrent nodes.</p>
+                        <p>Whether it&apos;s architecting 114-million parameter autoregressive PyTorch LLMs from scratch, engineering zero-trust offline payment escrows, or deploying decentralized real-time meshes capable of supporting hundreds of concurrent nodes.</p>
                         <p>If it is complex, highly-concurrent, and requires pushing systems and servers to their absolute architectural limits—that is my domain.</p>
                       </div>
                     </div>
