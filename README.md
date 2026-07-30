@@ -1,28 +1,26 @@
 <div align="center">
-  <img src="./public/readme-banner.svg" alt="Harsh Kumar - Digital Architect" width="100%" />
+  
+![Harsh Kumar - Digital Architect](https://static.moxtcontent.com/public/resource/ai/gen/0ff77b49-63ad-4fba-b56d-1bf7264f89b2.svg)
 
-  <h3><code>// AN ULTRA-PREMIUM, BRUTALIST-INSPIRED INTERACTIVE DEVELOPER PORTFOLIO //</code></h3>
+### `// AN ULTRA-PREMIUM, BRUTALIST-INSPIRED INTERACTIVE DEVELOPER PORTFOLIO //`
 
-  <p>
-    <img src="https://img.shields.io/badge/NEXT.JS-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
-    <img src="https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/FRAMER_MOTION-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
-    <img src="https://img.shields.io/badge/VANILLA_CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  </p>
+<br>
 
-  <p>
-    <a href="https://harsh-kumar-blush.vercel.app/">
-      <img src="https://img.shields.io/badge/⬢%20VIEW%20LIVE%20DEMO-F5F3EC?style=for-the-badge&logoColor=black&color=F5F3EC&labelColor=1A1A1A" alt="Live Demo" />
-    </a>
-    &nbsp;&nbsp;&nbsp;
-    <a href="https://github.com/Harshkumar2306/My-Portfolio/issues">
-      <img src="https://img.shields.io/badge/🐛%20REPORT%20BUG-1A1A1A?style=for-the-badge" alt="Report Bug" />
-    </a>
-    &nbsp;&nbsp;&nbsp;
-    <a href="https://github.com/Harshkumar2306/My-Portfolio/issues">
-      <img src="https://img.shields.io/badge/✨%20REQUEST%20FEATURE-1A1A1A?style=for-the-badge" alt="Request Feature" />
-    </a>
-  </p>
+![Next.js](https://img.shields.io/badge/NEXT.JS-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/FRAMER_MOTION-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![CSS3](https://img.shields.io/badge/VANILLA_CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
+<br>
+<br>
+
+[![Live Demo](https://img.shields.io/badge/⬢%20VIEW%20LIVE%20DEMO-F5F3EC?style=for-the-badge&logoColor=black&color=F5F3EC&labelColor=1A1A1A)](https://harsh-kumar-blush.vercel.app/)
+&nbsp;&nbsp;&nbsp;
+[![Report Bug](https://img.shields.io/badge/🐛%20REPORT%20BUG-1A1A1A?style=for-the-badge)](https://github.com/Harshkumar2306/My-Portfolio/issues)
+&nbsp;&nbsp;&nbsp;
+[![Request Feature](https://img.shields.io/badge/✨%20REQUEST%20FEATURE-1A1A1A?style=for-the-badge)](https://github.com/Harshkumar2306/My-Portfolio/issues)
+
+<br>
 </div>
 
 ---
