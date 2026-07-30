@@ -450,8 +450,10 @@ a {
   -webkit-overflow-scrolling: touch;
 }
 
-.slide-content-hero {
-  overflow-y: hidden !important;
+@media (min-width: 600px) {
+  .slide-content-hero {
+    overflow-y: hidden !important;
+  }
 }
 
 .slide-content > .section {
