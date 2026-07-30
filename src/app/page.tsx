@@ -193,40 +193,6 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [nextSection, prevSection, goTo]);
 
-  // Trackpad / Mouse wheel navigation
-  useEffect(() => {
-    let lastWheelTime = 0;
-    
-    const handleWheel = (e: WheelEvent) => {
-      // Ignore small scroll events to avoid accidental triggers from sensitive trackpads
-      if (Math.abs(e.deltaY) < 30) return;
-      
-      const now = Date.now();
-      // Enforce an 800ms cooldown between slide transitions
-      if (now - lastWheelTime < 800) return;
-      
-      // If the target is inside a scrollable area, check if we are at the boundaries
-      const target = e.target as HTMLElement;
-      const scrollable = target.closest('.project-scroll-area, .slide-content') as HTMLElement;
-      
-      if (scrollable) {
-         const isAtTop = scrollable.scrollTop <= 0;
-         const isAtBottom = Math.ceil(scrollable.scrollTop + scrollable.clientHeight) >= scrollable.scrollHeight;
-         
-         // Let native scroll happen if not at the boundaries
-         if (e.deltaY > 0 && !isAtBottom) return;
-         if (e.deltaY < 0 && !isAtTop) return;
-      }
-      
-      if (e.deltaY > 0) nextSection();
-      else prevSection();
-      
-      lastWheelTime = now;
-    };
-    
-    window.addEventListener('wheel', handleWheel, { passive: true });
-    return () => window.removeEventListener('wheel', handleWheel);
-  }, [nextSection, prevSection]);
 
   // Swipe gesture support
   const touchStart = useRef<{ x: number; y: number } | null>(null);
