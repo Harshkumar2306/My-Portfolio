@@ -36,12 +36,15 @@ const TICKER_ITEMS = [
    Staggered Animation Variants
    ======================================== */
 const slideVariants: any = {
-  initial: { opacity: 0, x: 80 },
+  initial: (dir: number = 1) => ({ opacity: 0, x: dir >= 0 ? 80 : -80 }),
   enter: {
     opacity: 1, x: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.08, delayChildren: 0.1 }
+    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.08, delayChildren: 0.08 }
   },
-  exit: { opacity: 0, x: -80, transition: { duration: 0.3, ease: "easeIn" } }
+  exit: (dir: number = 1) => ({
+    opacity: 0, x: dir >= 0 ? -80 : 80,
+    transition: { duration: 0.28, ease: "easeIn" }
+  })
 };
 
 const childVariants: any = {
@@ -119,6 +122,7 @@ function ProgressIndicator({ current, total, onNavigate }: { current: number; to
    ======================================== */
 export default function Home() {
   const [currentSection, setCurrentSection] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [booted, setBooted] = useState(true);
   const [wipeKey, setWipeKey] = useState(0);
   const totalSections = SECTION_META.length;
@@ -140,24 +144,31 @@ export default function Home() {
   const goTo = useCallback((i: number) => {
     setCurrentSection((prev) => {
       if (i === prev) return prev;
+      setDirection(i > prev ? 1 : -1);
       triggerWipe();
       return i;
     });
   }, []);
 
   const nextSection = useCallback(() => {
+    setDirection(1);
     triggerWipe();
     setCurrentSection((prev) => (prev + 1) % totalSections);
   }, [totalSections]);
 
   const prevSection = useCallback(() => {
+    setDirection(-1);
     triggerWipe();
     setCurrentSection((prev) => (prev - 1 + totalSections) % totalSections);
   }, [totalSections]);
 
-  // Keyboard navigation: arrows + number keys
+  // Keyboard navigation: arrows + number keys (ignore when typing in inputs)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+        return;
+      }
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSection();
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSection();
       else if (/^[1-5]$/.test(e.key)) goTo(parseInt(e.key, 10) - 1);
@@ -166,31 +177,82 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [nextSection, prevSection, goTo]);
 
+  // Horizontal two-finger trackpad swipe navigation (strictly ignores vertical scroll)
+  useEffect(() => {
+    let lockedUntil = 0;
+    let accumX = 0;
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
 
-  // Swipe gesture support
+    const handleHorizontalWheel = (e: WheelEvent) => {
+      const absX = Math.abs(e.deltaX);
+      const absY = Math.abs(e.deltaY);
+
+      // Ignore vertical scrolling and tiny jitter
+      if (absX < 8 || absX <= absY * 1.5) return;
+
+      // Prevent browser back/forward history swipe when swiping horizontally on the site
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now < lockedUntil) return;
+
+      accumX += e.deltaX;
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { accumX = 0; }, 160);
+
+      if (Math.abs(accumX) >= 48) {
+        if (accumX > 0) nextSection(); // swipe left -> next page
+        else prevSection();            // swipe right -> previous page
+        accumX = 0;
+        lockedUntil = now + 850;
+      }
+    };
+
+    window.addEventListener('wheel', handleHorizontalWheel, { passive: false });
+    return () => {
+      window.removeEventListener('wheel', handleHorizontalWheel);
+      if (resetTimer) clearTimeout(resetTimer);
+    };
+  }, [nextSection, prevSection]);
+
+  // Touch swipe gesture support (phones & tablets)
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+      touchStart.current = null;
+      return;
+    }
+    if (e.touches.length !== 1) {
+      touchStart.current = null;
+      return;
+    }
     touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStart.current) return;
+    if (!touchStart.current || e.changedTouches.length === 0) return;
     const dx = e.changedTouches[0].clientX - touchStart.current.x;
     const dy = e.changedTouches[0].clientY - touchStart.current.y;
-    // Only trigger if horizontal swipe is dominant and significant
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    // Trigger on clearly horizontal swipes (left -> next, right -> prev)
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
       if (dx < 0) nextSection();
       else prevSection();
     }
     touchStart.current = null;
   };
 
+  const handleTouchCancel = () => {
+    touchStart.current = null;
+  };
+
   return (
     <main
-      style={{ overflow: 'hidden', height: '100dvh', display: 'flex', flexDirection: 'column', position: 'relative' }}
+      style={{ overflow: 'hidden', height: '100dvh', display: 'flex', flexDirection: 'column', position: 'relative', overscrollBehaviorX: 'none' }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
     >
       {/* Boot Sequence — once per session */}
       {!booted && (
@@ -283,11 +345,11 @@ export default function Home() {
 
       {/* Main Slider Content */}
       <div style={{ flex: 1, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence custom={direction} mode="wait">
 
           {/* SECTION 0: HERO & ABOUT */}
           {currentSection === 0 && (
-            <motion.div key="sec0" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-hero">
+            <motion.div key="sec0" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-hero">
               {/* Radar rings backdrop */}
               <div className="radar-wrap" aria-hidden="true">
                 <div className="radar-ring r1"><span className="blip" /></div>
@@ -342,7 +404,7 @@ export default function Home() {
 
           {/* SECTION 1: PROJECTS */}
           {currentSection === 1 && (
-            <motion.div key="sec1" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
+            <motion.div key="sec1" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">02</div>
               <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
                 <ProjectArchives />
@@ -352,7 +414,7 @@ export default function Home() {
 
           {/* SECTION 2: ARCHITECTURE */}
           {currentSection === 2 && (
-            <motion.div key="sec2" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
+            <motion.div key="sec2" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">03</div>
               <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
                  <div className="container project-scroll-area architecture-container" style={{ maxWidth: '1000px', paddingBottom: 'var(--space-4)' }}>
@@ -406,7 +468,7 @@ export default function Home() {
 
           {/* SECTION 3: EXPERIENCE & EDU */}
           {currentSection === 3 && (
-            <motion.div key="sec3" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
+            <motion.div key="sec3" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">04</div>
               <section className="section" style={{ paddingTop: 0 }}>
                  <div className="container">
@@ -471,7 +533,7 @@ export default function Home() {
 
           {/* SECTION 4: CONTACT */}
           {currentSection === 4 && (
-            <motion.div key="sec4" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-contact">
+            <motion.div key="sec4" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-contact">
               <div className="section-number">05</div>
               <section className="section contact-section">
                  <div className="container contact-container">
