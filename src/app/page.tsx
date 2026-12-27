@@ -23,13 +23,13 @@ const SECTION_META = [
 ];
 
 const TICKER_ITEMS = [
-  'Available for internships 2026',
-  'AI/ML systems',
-  'Distributed networks',
-  'WebRTC meshes',
-  'PyTorch research',
-  'Zero-trust escrow',
-  'Open to remote — worldwide',
+  'Open to AI/ML & Systems Roles',
+  '476M & 114M Custom LLMs',
+  'Multilingual Seq2Seq NMT',
+  'Zero-Trust Offline Payments',
+  'Real-Time WebRTC & Canvas',
+  'PyTorch · FastAPI · Next.js',
+  'Remote Friendly — Worldwide',
 ];
 
 /* ========================================
@@ -374,26 +374,26 @@ export default function Home() {
                   <motion.div variants={childVariants} className="kbd-hint" aria-hidden="true">
                     <span className="kbd-desktop"><kbd>←</kbd> <kbd>→</kbd> navigate</span>
                     <span className="kbd-desktop"><kbd>1–5</kbd> jump</span>
-                    <span>swipe on touch</span>
+                    <span>swipe ← →</span>
                   </motion.div>
 
                   <motion.div variants={childVariants} className="grid-2" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: 'var(--space-3) 0', marginTop: 'var(--space-2)', textAlign: 'left', gap: 'var(--space-4)' }}>
                     <div>
                       <span className="label label-muted">01 — ORIGIN</span>
-                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>Why I engineer?</h3>
+                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>Why I build</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        <p>I was that kid who didn&apos;t just use software—I broke it, reverse-engineered it, and rebuilt it to run offline.</p>
-                        <p>I quickly realized the world&apos;s hardest problems aren&apos;t solved by standard frameworks. They&apos;re solved by architecting resilient systems and training models that see what we can&apos;t. I exist to be one of those people.</p>
-                        <p>I build decentralized networks and train high-dimensional AI. I stay up until 3AM optimizing WebRTC meshes because nobody else will. That&apos;s the short version.</p>
+                        <p>I didn&apos;t just use software—I took it apart, figured out how it worked, and rebuilt it to run offline.</p>
+                        <p>Most hard problems aren&apos;t solved by wiring up another template. They&apos;re solved by designing resilient systems and training models from first principles.</p>
+                        <p>From decentralized WebRTC meshes to custom PyTorch Transformers, I enjoy going deep into the layers most people treat as black boxes.</p>
                       </div>
                     </div>
                     <div>
                       <span className="label label-muted">02 — THE WORK</span>
-                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What do I actually build?</h3>
+                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What I build</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        <p>Honestly? The hard stuff. And that&apos;s exactly how I like it.</p>
-                        <p>Whether it&apos;s architecting 476-million parameter foundation LLMs from scratch, building multilingual Seq2Seq Transformers, engineering zero-trust offline payment escrows, or deploying real-time radar and WebRTC meshes.</p>
-                        <p>If it is complex, highly-concurrent, and requires pushing systems and servers to their absolute architectural limits—that is my domain.</p>
+                        <p>Mostly systems that have to hold up under real constraints.</p>
+                        <p>I architect foundation LLMs from scratch (up to 476M parameters), train multilingual Seq2Seq Transformers, build zero-trust offline payment escrows, and engineer real-time radar and WebRTC platforms.</p>
+                        <p>If it is concurrent, mathematically grounded, and pushes infrastructure close to its limits—that&apos;s where I do my best work.</p>
                       </div>
                     </div>
                   </motion.div>
@@ -424,12 +424,12 @@ export default function Home() {
                    <div className="grid-3" style={{ gap: 'var(--space-3)' }}>
 
                      {[
-                       { category: "LANGUAGES", items: ["Java", "C++", "Python", "JavaScript", "TypeScript", "SQL", "Dart"] },
-                       { category: "FRONT-END", items: ["React", "React Native", "Next.js 14", "Flutter", "Tailwind CSS", "Vite", "Framer Motion"] },
-                       { category: "BACK-END", items: ["Node.js", "Express", "REST APIs", "GraphQL", "Socket.io", "WebRTC"] },
-                       { category: "DATABASES & STORAGE", items: ["MongoDB Atlas", "MySQL", "PostgreSQL", "Hive", "Redis"] },
-                       { category: "ARTIFICIAL INTELLIGENCE", items: ["PyTorch", "FastAi", "Scikit-Learn", "Pandas", "LLM Agents", "Prompt Engineering", "HuggingFace"] },
-                       { category: "CLOUD & DEVOPS", items: ["AWS", "Vercel Serverless", "Docker", "Git", "Linux", "CI/CD pipelines"] }
+                       { category: "LANGUAGES", items: ["Python", "TypeScript", "JavaScript", "C++", "Java", "SQL", "Dart"] },
+                       { category: "FRONTEND & MOBILE", items: ["React", "Next.js 16", "React Native", "Flutter", "Tailwind CSS", "Vite", "Framer Motion"] },
+                       { category: "BACKEND & REAL-TIME", items: ["FastAPI", "Node.js", "Express", "Socket.io", "WebRTC", "REST APIs", "GraphQL"] },
+                       { category: "DATABASES & STORAGE", items: ["MongoDB Atlas", "PostgreSQL", "MySQL", "FAISS", "Hive", "Redis"] },
+                       { category: "AI & ML", items: ["PyTorch", "LangGraph", "Scikit-Learn", "RAG", "Pandas", "Hugging Face", "LLM Agents"] },
+                       { category: "CLOUD & DEVOPS", items: ["AWS", "Vercel", "Docker", "Hugging Face Spaces", "Git", "Linux", "CI/CD"] }
                      ].map((stack, idx) => (
                         <motion.div variants={cardVariants} key={idx}>
                           <div className="award-card-container">
@@ -474,7 +474,7 @@ export default function Home() {
                  <div className="container">
                    <div className="grid-3" style={{ alignItems: 'stretch' }}>
                      <motion.div variants={cardVariants}>
-                       <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>INDUSTRY EXPERIENCE</p>
+                       <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>EXPERIENCE</p>
                        <div className="award-card-container">
                           <div className="award-card-offset"></div>
                           <CornerTicks />
@@ -482,9 +482,9 @@ export default function Home() {
                             <Sheen />
                             <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>EduBot Technologies</h3>
                             <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>
-                              <span className="card-index">T.01</span> — GenAI & Prompt Eng. Intern | 2025
+                              <span className="card-index">T.01</span> — GenAI &amp; Prompt Engineering Intern · 2025
                             </p>
-                            <p className="body-text" style={{ fontSize: '0.85rem' }}>Spearheaded the AutoPrompt Builder utilizing Python and Cohere APIs. Accelerated prompt iteration speed by 2x via multi-step chaining and automated evaluation metrics.</p>
+                            <p className="body-text" style={{ fontSize: '0.85rem' }}>Built the AutoPrompt Builder using Python and Cohere APIs. Cut prompt iteration cycles by 2× through multi-step chaining and automated evaluation metrics.</p>
                           </motion.div>
                        </div>
                      </motion.div>
@@ -497,7 +497,7 @@ export default function Home() {
                             <Sheen />
                             <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>SRM University AP</h3>
                             <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>
-                              <span className="card-index">T.02</span> — B.Tech in CSE (AI/ML) | 2023 - 2027
+                              <span className="card-index">T.02</span> — B.Tech, CSE (AI/ML) · 2023–2027
                             </p>
                             <a href="https://www.google.com/maps/place/SRM+University,+AP" target="_blank" style={{ display: 'block', position: 'relative', width: '100%', height: '160px', marginTop: 'var(--space-2)', cursor: 'none', backgroundColor: 'transparent' }}>
                               <IndiaMapComponent />
@@ -512,9 +512,9 @@ export default function Home() {
                           <CornerTicks />
                           <motion.div className="award-card" whileHover={{ x: 4, y: 4 }}>
                             <Sheen />
-                            <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Global Badges</h3>
+                            <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Verified Credentials</h3>
                             <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>
-                              <span className="card-index">T.03</span> — Cloud, Systems & AI
+                              <span className="card-index">T.03</span> — Cloud, Systems &amp; AI
                             </p>
                             <ul className="body-text" style={{ fontSize: '0.85rem', paddingLeft: 'var(--space-2)' }}>
                               <li style={{ marginBottom: '8px' }}><strong>AWS</strong> Certified Cloud Practitioner</li>
@@ -539,8 +539,8 @@ export default function Home() {
                  <div className="container contact-container">
                    <motion.div variants={childVariants} style={{ textAlign: 'center', marginBottom: 'var(--space-4)' }}>
                       <h2 className="title section-title glitch-title" data-text="LET'S TALK" style={{ marginBottom: 0 }}>LET&apos;S TALK</h2>
-                     <p className="label label-muted">LET&apos;S MAKE SOMETHING REAL.</p>
-                     <p className="body-text" style={{ marginTop: 'var(--space-1)' }}>Ready to collaborate on the next big innovation? Drop me a line.</p>
+                     <p className="label label-muted">BUILDING SOMETHING AMBITIOUS?</p>
+                     <p className="body-text" style={{ marginTop: 'var(--space-1)' }}>Whether it&apos;s an AI/ML role, research collaboration, or a tough engineering problem—reach out.</p>
                    </motion.div>
 
                    <motion.div variants={childVariants} className="grid-2 contact-grid">
@@ -581,18 +581,32 @@ export default function Home() {
                           <CornerTicks />
                           <div className="award-card" style={{ padding: 'var(--space-4)' }}>
                             <Sheen />
-                            <form onSubmit={(e) => { e.preventDefault(); alert('Message sent successfully! I will get back to you soon.'); (e.target as HTMLFormElement).reset(); }} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                const form = e.currentTarget;
+                                const data = new FormData(form);
+                                const name = String(data.get('name') || '').trim();
+                                const email = String(data.get('email') || '').trim();
+                                const message = String(data.get('message') || '').trim();
+                                const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+                                const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+                                window.location.href = `mailto:kumarharsh2306@gmail.com?subject=${subject}&body=${body}`;
+                                form.reset();
+                              }}
+                              style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}
+                            >
                               <div>
                                 <label className="label" style={{ display: 'block', marginBottom: '4px' }}>NAME_</label>
-                                <input type="text" required placeholder="Enter your name" className="hud-input" />
+                                <input name="name" type="text" required placeholder="Your name" className="hud-input" />
                               </div>
                               <div>
                                 <label className="label" style={{ display: 'block', marginBottom: '4px' }}>EMAIL_</label>
-                                <input type="email" required placeholder="your.email@example.com" className="hud-input" />
+                                <input name="email" type="email" required placeholder="you@company.com" className="hud-input" />
                               </div>
                               <div>
                                 <label className="label" style={{ display: 'block', marginBottom: '4px' }}>MESSAGE_</label>
-                                <textarea required placeholder="Tell me about your project..." rows={2} className="hud-input" style={{ resize: 'none' }}></textarea>
+                                <textarea name="message" required placeholder="What are you working on?" rows={2} className="hud-input" style={{ resize: 'none' }}></textarea>
                               </div>
                               <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className="submit-btn" style={{ marginTop: 'var(--space-1)', alignSelf: 'flex-start' }}>SEND_MESSAGE</motion.button>
                             </form>

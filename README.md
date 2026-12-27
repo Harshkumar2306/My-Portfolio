@@ -2,7 +2,7 @@
   
 ![Harsh Kumar - Digital Architect](https://static.moxtcontent.com/public/resource/ai/gen/0ff77b49-63ad-4fba-b56d-1bf7264f89b2.svg)
 
-### `// AN ULTRA-PREMIUM, BRUTALIST-INSPIRED INTERACTIVE DEVELOPER PORTFOLIO //`
+### `// INTERACTIVE, EDITORIAL-BRUTALIST ENGINEERING PORTFOLIO //`
 
 <br>
 
@@ -27,40 +27,36 @@
 
 ## ✦ The Vision
 
-Designed to break away from the standard, infinite-scrolling website structure. This portfolio utilizes a **fixed-height horizontal slider architecture**, providing a highly engaging, presentation-like experience across all devices. It is built to feel like an interactive editorial magazine rather than a traditional web page.
+Designed as an editorial presentation rather than an infinite-scroll landing page. This portfolio uses a **fixed-height horizontal slider architecture** paired with **12 deep-dive engineering case studies**, custom blueprint visuals, and architecture diagrams.
 
 ## ✦ Key Features
 
-### 🖥️ Horizontal Slider Architecture
-- **Presentation-Style Navigation:** Replaces vertical scrolling with a fixed-height, horizontal sliding interface powered by Framer Motion.
-- **Keyboard & Click Support:** Navigate seamlessly using `ArrowLeft` / `ArrowRight` keys, or the floating chevron buttons.
-- **Deep Linking:** Supports query parameters (e.g., `?section=2`) to link directly to specific slides.
+### 🖥️ Slide & Gesture Navigation
+- **Presentation-Style Sections:** Five full-viewport sections (`Origin`, `Archives`, `Stack`, `Timeline`, `Contact`) animated with directional Framer Motion transitions.
+- **Input Support:** Navigate via `ArrowLeft` / `ArrowRight`, number keys `1–5`, side nav pod, touch swipe left/right, or horizontal two-finger trackpad swipe (vertical scrolling stays strictly inside scrollable sections).
+- **Deep Linking:** Supports query parameters (e.g., `?section=1`) to link directly to any section.
 
-### 🏛️ Editorial & Brutalist UI/UX
-- **Custom Design System:** Built *without* Tailwind. Relies on a highly optimized vanilla CSS variables architecture (`globals.css`) for maximum granular control.
-- **Micro-interactions:** Fluid hover states on all interactive elements, dynamic map rendering, and smooth, staggered page transitions.
-- **Strict Grid Alignments:** Perfect, mathematical grid alignments and sharp `0px` border-radius components for a premium, technical aesthetic.
-- **Glitch & CRT Effects:** Futuristic text treatments and subtle grid backgrounds to reinforce the "Digital Architect" theme.
+### 📐 Engineering Case Studies (`/projects/[slug]`)
+- **Minimal Archive Grid, Deep Case Studies:** Clean 2-column project cards on the main slider link into full technical dossiers for all 12 repositories.
+- **Rich Visuals:** Each project page features a custom SVG system blueprint, 4-column telemetry strip, zoomable Mermaid architecture diagram, quantitative breakdown bars, engineering pillars, copyable code spotlight, API/CLI surface, and repository file map.
 
-### 📱 Advanced Adaptive Engine
-- **Context-Aware Scaling:** Dynamically switches from a strict "Full-Screen Lock" on desktop to an "Internal Scroll" model on mobile phones, utilizing modern `100dvh` constraints.
-- **Fluid Typography & Spacing:** Uses CSS `clamp()` to mathematically scale massive headers and section gaps perfectly to any viewport width.
-- **5-Tier Breakpoints:** Custom responsive behaviors engineered for Ultrawide, Desktop, Tablet, standard Mobile, and compact devices.
+### 📱 Responsive Editorial System
+- **Vanilla CSS Design System:** Built without Tailwind using fluid CSS variables and `clamp()` typography inside `src/app/globals.css`.
+- **Adaptive Layout:** Desktop presentation lock transitions smoothly into vertical scroll on smaller mobile viewports using `100dvh`.
 
 ---
 
 ## ✦ Technology Stack
 
-- **Framework:** Next.js 14 (App Router)
-- **Language:** TypeScript
-- **Animation:** Framer Motion
+- **Framework:** Next.js 16 (App Router, SSG for all project pages)
+- **Language:** TypeScript 5
+- **UI & Motion:** React 19, Framer Motion, React Icons
+- **Diagrams & Maps:** Mermaid 11, React Simple Maps / d3-geo
 - **Styling:** Vanilla CSS (CSS Variables, Flexbox, CSS Grid)
-- **Icons:** React Icons
-- **Data Visualization:** React Simple Maps
 - **Deployment:** Vercel
 
 
 <div align="center">
   <br>
-  Built with obsession to detail by <b>Harsh Kumar</b>
+  Engineered by <b>Harsh Kumar</b>
 </div>

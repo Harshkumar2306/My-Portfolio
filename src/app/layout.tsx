@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s — Harsh Kumar",
   },
   description:
-    "Engineering portfolio of Harsh Kumar — AI/ML systems, distributed networks and real-time architectures.",
+    "Engineering portfolio of Harsh Kumar — custom PyTorch LLMs, multilingual NMT, FinTech systems, and real-time architectures.",
   keywords: [
     "Harsh Kumar",
     "Portfolio",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Harsh Kumar — Digital Architect",
     description:
-      "Engineering portfolio of Harsh Kumar — AI/ML systems, distributed networks and real-time architectures.",
+      "Engineering portfolio of Harsh Kumar — custom PyTorch LLMs, multilingual NMT, FinTech systems, and real-time architectures.",
     type: "website",
   },
 };

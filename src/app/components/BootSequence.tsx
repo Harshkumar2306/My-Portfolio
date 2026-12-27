@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 
 const LINES: { text: string; ok: string | null }[] = [
-  { text: '> HK.OS v3.0.7 — cold boot', ok: null },
+  { text: '> HK.OS v3.0 — cold boot', ok: null },
   { text: '> mounting neural interface', ok: 'OK' },
-  { text: '> loading project archives [6/6]', ok: 'OK' },
+  { text: '> loading project archives [12/12]', ok: 'OK' },
   { text: '> calibrating render pipeline', ok: 'OK' },
-  { text: '> establishing secure uplink', ok: 'OK' },
+  { text: '> establishing uplink', ok: 'OK' },
   { text: '> all systems nominal', ok: '100%' },
 ];
 

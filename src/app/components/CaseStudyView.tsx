@@ -411,7 +411,7 @@ export default function CaseStudyView({
             <strong>{prev.title}</strong>
           </Link>
           <Link href="/?section=1" className="cs-pager-center mono">
-            ALL {12} ARCHIVES
+            ALL ARCHIVES
           </Link>
           <Link href={`/projects/${next.id}?from=1`} className="cs-pager-card cs-pager-right">
             <span className="label label-muted mono">
