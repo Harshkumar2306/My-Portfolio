@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
-import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight, FaInstagram, FaXTwitter, FaLocationDot, FaGlobe, FaChevronLeft, FaChevronRight, FaChevronUp, FaChevronDown } from 'react-icons/fa6';
 import IndiaMapComponent from '../components/IndiaMapComponent';
 import Typewriter from './components/Typewriter';
@@ -10,6 +9,7 @@ import ScrambleText from './components/ScrambleText';
 import BootSequence from './components/BootSequence';
 import HudFrame from './components/HudFrame';
 import Ticker from './components/Ticker';
+import ProjectArchives from './components/ProjectArchives';
 
 /* ========================================
    Section & Ticker Metadata
@@ -53,33 +53,6 @@ const cardVariants: any = {
   initial: { opacity: 0, y: 30, scale: 0.97 },
   enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
-
-/* ========================================
-   Magnetic Tilt Hook
-   ======================================== */
-function useMagneticTilt() {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-0.5, 0.5], [4, -4]);
-  const rotateY = useTransform(x, [-0.5, 0.5], [-4, 4]);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    x.set(px);
-    y.set(py);
-  }, [x, y]);
-
-  const handleMouseLeave = useCallback(() => {
-    x.set(0);
-    y.set(0);
-  }, [x, y]);
-
-  return { ref, rotateX, rotateY, handleMouseMove, handleMouseLeave };
-}
 
 /* ========================================
    Live Clock Component
@@ -212,26 +185,6 @@ export default function Home() {
     }
     touchStart.current = null;
   };
-
-  const projects = [
-    { title: "HarshPay", tech: ["Flutter", "Next.js", "WebRTC"], desc: "Offline-first P2P payment ecosystem with zero-trust match-and-settle escrow engine.", id: "harshpay", status: "Production", github: "https://github.com/Harshkumar2306/Harsh-Pay-App", live: "https://harsh-bank.vercel.app/" },
-    { title: "Axiom v1 (114M)", tech: ["114M LLM", "Transformer", "PyTorch"], desc: "Post-Mortem & Deep Architecture Analysis of a legacy 114 Million parameter autoregressive model.", id: "axiom-v1", status: "Research", github: "https://github.com/Harshkumar2306/LLM2", live: "https://axiom0-gamma.vercel.app/" },
-    { title: "Voice AI Orchestrator", tech: ["FastAPI", "React", "LangGraph"], desc: "Multi-agent voice AI platform utilizing Vapi for telephony and LangGraph for transcript evaluation.", id: "voice-ai-orchestrator", status: "Production", github: "https://github.com/Harshkumar2306/voice-ai-orchestrator", live: "https://voice-ai-orchestrator.vercel.app/" },
-    { title: "ATC Simulator", tech: ["MERN", "WebSocket", "Canvas"], desc: "Real-time ATC simulation with 20Hz backend physics and decoupled 60Hz frontend.", id: "atc-simulator", status: "Production", github: "https://github.com/Harshkumar2306/ATC-Simulator-", live: "https://atc-simulator-five.vercel.app/" },
-    { title: "TalkToMe", tech: ["MERN", "Socket.io", "WebRTC"], desc: "Real-time communication platform supporting 500+ connections via WebRTC Mesh.", id: "talktome", status: "Production", github: "https://github.com/Harshkumar2306/talk-to-me", live: "https://talk-to-me-pied.vercel.app/" },
-    { title: "Sea Animal Classifier", tech: ["PyTorch", "FastAPI", "React"], desc: "PyTorch classification model achieving 94.16% accuracy across 23 marine species.", id: "sea-animal-classifier", status: "Research Architecture", github: "https://github.com/Harshkumar2306/Sea-Animal-Classifier", live: "https://sea-animal-classifier.vercel.app/" },
-    { title: "SmartAgro", tech: ["React", "FastAPI", "Scikit-Learn"], desc: "Precision agriculture via Unsupervised K-Means clustering on multi-spectral indices.", id: "smartagro", status: "Production", github: "https://github.com/Harshkumar2306/SmartAgro", live: "https://smart-agro-eight.vercel.app/" }
-  ];
-
-  // Magnetic tilt hooks for project cards
-  const tilt0 = useMagneticTilt();
-  const tilt1 = useMagneticTilt();
-  const tilt2 = useMagneticTilt();
-  const tilt3 = useMagneticTilt();
-  const tilt4 = useMagneticTilt();
-  const tilt5 = useMagneticTilt();
-  const tilt6 = useMagneticTilt();
-  const tilts = [tilt0, tilt1, tilt2, tilt3, tilt4, tilt5, tilt6];
 
   return (
     <main
@@ -377,7 +330,7 @@ export default function Home() {
                       <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What do I actually build?</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                         <p>Honestly? The hard stuff. And that&apos;s exactly how I like it.</p>
-                        <p>Whether it&apos;s architecting 114-million parameter autoregressive PyTorch LLMs from scratch, engineering zero-trust offline payment escrows, or deploying decentralized real-time meshes capable of supporting hundreds of concurrent nodes.</p>
+                        <p>Whether it&apos;s architecting 476-million parameter foundation LLMs from scratch, building multilingual Seq2Seq Transformers, engineering zero-trust offline payment escrows, or deploying real-time radar and WebRTC meshes.</p>
                         <p>If it is complex, highly-concurrent, and requires pushing systems and servers to their absolute architectural limits—that is my domain.</p>
                       </div>
                     </div>
@@ -391,61 +344,8 @@ export default function Home() {
           {currentSection === 1 && (
             <motion.div key="sec1" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">02</div>
-              <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
-                <div className="container project-scroll-area" style={{ paddingBottom: 'var(--space-8)' }}>
-                  <motion.div variants={childVariants} style={{ textAlign: 'center', marginTop: 'var(--space-2)', marginBottom: 'var(--space-4)' }}>
-                    <h2 className="title section-title glitch-title" data-text="PROJECT ARCHIVES" style={{ marginBottom: 0 }}>PROJECT ARCHIVES</h2>
-                    <p className="label label-muted">DEEP DIVE ENGINEERING CASE STUDIES</p>
-                  </motion.div>
-
-                  <div className="grid-2">
-                    {projects.map((proj, idx) => (
-                      <motion.div variants={cardVariants} key={proj.id}>
-                        <div className="award-card-container">
-                          <div className="award-card-offset"></div>
-                          <CornerTicks />
-                          <motion.div
-                            ref={tilts[idx].ref}
-                            className="award-card magnetic-card"
-                            style={{ rotateX: tilts[idx].rotateX, rotateY: tilts[idx].rotateY }}
-                            onMouseMove={tilts[idx].handleMouseMove}
-                            onMouseLeave={tilts[idx].handleMouseLeave}
-                            whileHover={{ x: 4, y: 4 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                          >
-                            <Sheen />
-                            <div className="project-card-header">
-                              <div>
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: 800 }}>{proj.title}</h3>
-                                <p className="label label-muted">
-                                  <span className="card-index">P.{String(idx + 1).padStart(2, '0')}</span> — {proj.status}
-                                </p>
-                              </div>
-                              <div className="project-card-actions">
-                                <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href={proj.github} target="_blank" className="label" style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: '4px', transition: 'all 0.2s', textDecoration: 'none', color: 'inherit' }}><FaGithub size={12}/> GITHUB</motion.a>
-                                <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href={proj.live} target="_blank" className="label" style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: '4px', transition: 'all 0.2s', textDecoration: 'none', color: 'inherit' }}><FaGlobe size={12}/> LIVE</motion.a>
-                              </div>
-                            </div>
-                            <p className="body-text" style={{ marginBottom: 'var(--space-3)', fontSize: '0.85rem' }}>{proj.desc}</p>
-
-                            <div className="project-card-footer">
-                              <div className="project-card-tech">
-                                {proj.tech.map((t, i) => (
-                                  <motion.span key={i} whileHover={{ scale: 1.05, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} className="label label-muted" style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 10px', cursor: 'none', transition: 'background-color 0.2s, color 0.2s' }}>{t}</motion.span>
-                                ))}
-                              </div>
-                              <motion.div whileHover={{ x: 6 }}>
-                                <Link href={`/projects/${proj.id}?from=1`} className="submit-btn" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }}>
-                                  DEEP DIVE <FaArrowRight size={14} />
-                                </Link>
-                              </motion.div>
-                            </div>
-                          </motion.div>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
+              <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 84px)' }}>
+                <ProjectArchives />
               </section>
             </motion.div>
           )}
