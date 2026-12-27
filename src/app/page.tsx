@@ -380,20 +380,20 @@ export default function Home() {
                   <motion.div variants={childVariants} className="grid-2" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: 'var(--space-3) 0', marginTop: 'var(--space-2)', textAlign: 'left', gap: 'var(--space-4)' }}>
                     <div>
                       <span className="label label-muted">01 — ORIGIN</span>
-                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>Why I build</h3>
+                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>Where it started</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        <p>I didn&apos;t just use software—I took it apart, figured out how it worked, and rebuilt it to run offline.</p>
-                        <p>Most hard problems aren&apos;t solved by wiring up another template. They&apos;re solved by designing resilient systems and training models from first principles.</p>
-                        <p>From decentralized WebRTC meshes to custom PyTorch Transformers, I enjoy going deep into the layers most people treat as black boxes.</p>
+                        <p>Curiosity has always been a little dangerous for me. I see an app work and immediately want to know <em>how</em>, usually by pulling it apart until it breaks and rebuilding it my own way.</p>
+                        <p>Calling an API is easy. Building the thing behind the API is the fun part. That&apos;s where things get messy, stubborn, and genuinely interesting.</p>
+                        <p>Somewhere along the way, that habit turned into building software from the ground up instead of settling for shortcuts.</p>
                       </div>
                     </div>
                     <div>
                       <span className="label label-muted">02 — THE WORK</span>
-                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What I build</h3>
+                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What keeps me up</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        <p>Mostly systems that have to hold up under real constraints.</p>
-                        <p>I architect foundation LLMs from scratch (up to 476M parameters), train multilingual Seq2Seq Transformers, build zero-trust offline payment escrows, and engineer real-time radar and WebRTC platforms.</p>
-                        <p>If it is concurrent, mathematically grounded, and pushes infrastructure close to its limits—that&apos;s where I do my best work.</p>
+                        <p>I like problems that don&apos;t have a tutorial waiting for you.</p>
+                        <p>Lately that has meant training my own AI models from scratch: a 476M-parameter assistant, a translator for English, Hindi, Tamil, and Telugu, a wallet that moves money with zero internet, a live air traffic radar, and video calls that go straight peer-to-peer.</p>
+                        <p>Different worlds, same itch. Figure out the hard part, build it cleanly, and ship it so people can actually try it.</p>
                       </div>
                     </div>
                   </motion.div>
