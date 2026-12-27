@@ -344,7 +344,7 @@ export default function Home() {
           {currentSection === 1 && (
             <motion.div key="sec1" variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">02</div>
-              <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 84px)' }}>
+              <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
                 <ProjectArchives />
               </section>
             </motion.div>
