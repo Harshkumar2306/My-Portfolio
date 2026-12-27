@@ -148,8 +148,8 @@ export default function CaseStudyView({
             <div className="award-card cs-hero-visual-card">
               <ProjectVisual type={project.visualType} accent={project.accent} mode="hero" title={project.title} />
               <div className="cs-visual-footer mono">
-                <span>REPO: {project.repoName}</span>
-                <span>FIG. {String(project.index).padStart(2, '0')} — SYSTEM BLUEPRINT</span>
+                <span>{project.repoName}</span>
+                <span>SYSTEM OVERVIEW</span>
               </div>
             </div>
           </div>
@@ -157,11 +157,11 @@ export default function CaseStudyView({
 
         {/* Quick Jump Nav */}
         <nav className="cs-jump-nav mono" aria-label="Case study sections">
-          <a href="#metrics">01 METRICS</a>
-          <a href="#architecture">02 ARCHITECTURE</a>
-          <a href="#pillars">03 ENGINEERING</a>
-          {project.codeSnippet && <a href="#code">04 CODE</a>}
-          <a href="#files">05 FILES &amp; API</a>
+          <a href="#metrics">01 OVERVIEW</a>
+          <a href="#architecture">02 HOW IT WORKS</a>
+          <a href="#pillars">03 KEY HIGHLIGHTS</a>
+          {project.codeSnippet && <a href="#code">04 CODE EXAMPLE</a>}
+          <a href="#files">05 TECH &amp; FILES</a>
         </nav>
 
         {/* Metrics Telemetry Strip */}
@@ -183,11 +183,11 @@ export default function CaseStudyView({
           </div>
         </section>
 
-        {/* Architecture Diagram + Quantitative Chart */}
+        {/* Architecture Diagram + Visual Breakdown */}
         <section id="architecture" className="cs-section">
           <div className="cs-section-head">
-            <span className="label mono" style={{ color: project.accent }}>02 — TOPOLOGY &amp; DATA</span>
-            <h2 className="cs-h2">System Architecture</h2>
+            <span className="label mono" style={{ color: project.accent }}>02 — HOW IT WORKS</span>
+            <h2 className="cs-h2">System Flow &amp; Breakdown</h2>
           </div>
 
           <div className="cs-arch-grid">
@@ -238,11 +238,11 @@ export default function CaseStudyView({
           </div>
         </section>
 
-        {/* Engineering Pillars */}
+        {/* Key Highlights */}
         <section id="pillars" className="cs-section">
           <div className="cs-section-head">
-            <span className="label mono" style={{ color: project.accent }}>03 — DEEP DIVE</span>
-            <h2 className="cs-h2">Engineering Breakdown</h2>
+            <span className="label mono" style={{ color: project.accent }}>03 — KEY HIGHLIGHTS</span>
+            <h2 className="cs-h2">What Makes It Work</h2>
           </div>
 
           <div className="cs-pillars-grid">
@@ -273,12 +273,12 @@ export default function CaseStudyView({
           </div>
         </section>
 
-        {/* Code Spotlight */}
+        {/* Code Example */}
         {project.codeSnippet && (
           <section id="code" className="cs-section">
             <div className="cs-section-head">
-              <span className="label mono" style={{ color: project.accent }}>04 — SOURCE SPOTLIGHT</span>
-              <h2 className="cs-h2">Inside the Codebase</h2>
+              <span className="label mono" style={{ color: project.accent }}>04 — CODE EXAMPLE</span>
+              <h2 className="cs-h2">A Look Inside the Code</h2>
             </div>
 
             <div className="award-card-container" style={{ marginBottom: 0 }}>
@@ -304,11 +304,11 @@ export default function CaseStudyView({
           </section>
         )}
 
-        {/* Files, API, Tech Stack & Deployment */}
+        {/* Files, Features, Tech Stack & Hosting */}
         <section id="files" className="cs-section">
           <div className="cs-section-head">
-            <span className="label mono" style={{ color: project.accent }}>05 — INVENTORY</span>
-            <h2 className="cs-h2">Stack, API &amp; Repository Map</h2>
+            <span className="label mono" style={{ color: project.accent }}>05 — TECH &amp; FILES</span>
+            <h2 className="cs-h2">Tools, Endpoints &amp; Project Layout</h2>
           </div>
 
           <div className="cs-two-col">
@@ -337,7 +337,7 @@ export default function CaseStudyView({
                   <div className="award-card-offset" style={{ top: '7px', left: '7px' }} />
                   <div className="award-card cs-panel">
                     <h3 className="label mono cs-panel-title">
-                      <FaServer size={12} /> API &amp; CLI SURFACE
+                      <FaServer size={12} /> WHAT YOU CAN DO / ENDPOINTS
                     </h3>
                     <ul className="cs-api-list">
                       {project.apiHighlights.map((item) => (
@@ -377,7 +377,7 @@ export default function CaseStudyView({
           {project.extraDetails && (
             <div className="cs-note-box" style={{ borderLeftColor: project.accent }}>
               <span className="label mono" style={{ color: project.accent, display: 'block', marginBottom: '6px' }}>
-                TECHNICAL NOTE
+                GOOD TO KNOW
               </span>
               <p className="body-text">{project.extraDetails}</p>
             </div>
