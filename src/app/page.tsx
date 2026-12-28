@@ -315,12 +315,12 @@ export default function Home() {
                   </motion.div>
                   <motion.div variants={childVariants} className="grid-2 hero-notes">
                     <div>
-                      <h2 className="intro-heading">Engineering from first principles.</h2>
-                      <p className="body-text intro-copy">I’m a CSE (AI/ML) student at SRM University AP, graduating in 2027. I like understanding a system deeply enough to build it myself, from model training and APIs to the interfaces people actually use.</p>
+                      <h2 className="intro-heading">Curiosity is where it starts.</h2>
+                      <p className="body-text intro-copy">I’m Harsh, a CSE (AI/ML) student at SRM University AP who enjoys taking things apart, asking why they work, and rebuilding them with intent. For me, engineering is the art of turning curiosity into something that makes a difference.</p>
                     </div>
                     <div>
-                      <h2 className="intro-heading">Designed for the real world.</h2>
-                      <p className="body-text intro-copy">My work spans a 476M-parameter language model, multilingual translation, offline payments, and real-time voice and air traffic systems. I focus on reliability, clear architecture, and making ideas usable.</p>
+                      <h2 className="intro-heading">From imagination to implementation.</h2>
+                      <p className="body-text intro-copy">I turn ideas into working systems — from a 476M-parameter language model and multilingual translation to offline payments and real-time simulations. I love the space where AI meets software engineering, where complex ideas become experiences people can actually use.</p>
                     </div>
                   </motion.div>
                 </div>
@@ -340,14 +340,14 @@ export default function Home() {
 
           {/* SECTION 2: ARCHITECTURE */}
           {currentSection === 2 && (
-            <motion.div key="sec2" variants={slideVariants} initial="initial" animate="enter" className="slide-content">
+            <motion.div key="sec2" variants={slideVariants} initial="initial" animate="enter" className="slide-content slide-content-stack">
               <div className="section-number">03</div>
-              <section className="section">
-                 <div className="container project-scroll-area architecture-container" style={{ maxWidth: '1000px', paddingBottom: 'var(--space-2)' }}>
+              <section className="section architecture-section">
+                 <div className="container architecture-container">
                    <motion.div variants={childVariants}>
-                     <p className="label label-muted" style={{ textAlign: 'center', marginBottom: 'var(--space-3)' }}>TECHNICAL ARCHITECTURE MAP</p>
+                     <h2 className="label label-muted architecture-heading">TECHNICAL ARCHITECTURE MAP</h2>
                    </motion.div>
-                   <div className="grid-3" style={{ gap: 'var(--space-3)' }}>
+                   <div className="grid-3 architecture-grid">
 
                      {[
                        { category: "LANGUAGES", items: ["Python", "TypeScript", "JavaScript", "C++", "Java", "SQL", "Dart"] },
@@ -361,19 +361,18 @@ export default function Home() {
                           <div className="award-card-container">
                             <div className="award-card-offset" style={{ top: '6px', left: '6px' }}></div>
                             <CornerTicks />
-                            <motion.div className="award-card" style={{ padding: 'var(--space-3)', minHeight: '120px' }} whileHover={{ x: 3, y: 3 }}>
+                            <motion.div className="award-card architecture-card" whileHover={{ x: 3, y: 3 }}>
                               <Sheen />
-                              <h4 className="label" style={{ marginBottom: 'var(--space-2)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                              <h3 className="label architecture-card-heading">
                                 {stack.category}
                                 <span className="card-index">A.{String(idx + 1).padStart(2, '0')}</span>
-                              </h4>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                              </h3>
+                              <div className="architecture-tags">
                                 {stack.items.map((item, i) => (
                                   <motion.span
                                     key={i}
                                     whileHover={{ scale: 1.1, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
-                                    className="label label-muted"
-                                    style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 8px', fontSize: '0.8rem', transition: 'background-color 0.2s, color 0.2s' }}
+                                    className="label label-muted architecture-tag"
                                   >
                                     {item}
                                   </motion.span>
