@@ -2772,10 +2772,8 @@ button:not(:disabled), a[href] { cursor: pointer; }
 }
 .portfolio-content:focus-visible { outline-offset: -2px; }
 .portfolio-content[data-section="origin"],
-.portfolio-content[data-section="stack"],
 .portfolio-content[data-section="contact"] { scrollbar-width: none; }
 .portfolio-content[data-section="origin"]::-webkit-scrollbar,
-.portfolio-content[data-section="stack"]::-webkit-scrollbar,
 .portfolio-content[data-section="contact"]::-webkit-scrollbar { display: none; }
 .slide-content, .slide-content-hero, .slide-content-contact {
   height: auto;
@@ -2880,47 +2878,4 @@ button:not(:disabled), a[href] { cursor: pointer; }
 @media (max-width: 599px) {
   .resume-download-actions { width: 100%; }
   .resume-download-actions a { flex: 1 1 auto; justify-content: center; text-align: center; }
-}
-
-/* Stack: center the complete grid; scroll only when the viewport cannot fit it. */
-.slide-content-stack > .architecture-section {
-  padding-block: clamp(10px, 2cqh, 22px);
-}
-.architecture-container {
-  max-width: 1000px;
-  margin-inline: auto;
-  padding-bottom: 6px;
-}
-.architecture-heading {
-  text-align: center;
-  margin-bottom: clamp(12px, 2.5cqh, 24px);
-}
-.architecture-grid { gap: clamp(12px, 2vw, 22px); }
-.architecture-grid .award-card-container { margin: 0; height: 100%; }
-.architecture-card {
-  height: 100%;
-  min-height: 120px;
-  padding: clamp(12px, 2cqh, 20px);
-}
-.architecture-card-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: clamp(8px, 1.5cqh, 14px);
-}
-.architecture-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.architecture-tag {
-  border: 1px solid rgba(0, 0, 0, .1);
-  padding: 4px 8px;
-  font-size: .8rem;
-  transition: background-color .2s, color .2s;
-}
-@container (max-height: 460px) {
-  .architecture-card { padding: 10px; min-height: 0; }
-  .architecture-grid { gap: 12px; }
-  .architecture-heading { margin-bottom: 12px; }
-  .architecture-card-heading { margin-bottom: 8px; }
-  .architecture-tags { gap: 4px; }
-  .architecture-tag { padding: 3px 6px; }
 }
