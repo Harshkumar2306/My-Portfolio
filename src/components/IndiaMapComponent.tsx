@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps';
+import { ComposableMap, Geographies, Geography } from 'react-simple-maps';
 import { FaArrowRight } from 'react-icons/fa6';
 import { motion } from 'framer-motion';
 

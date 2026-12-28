@@ -60,3 +60,9 @@ Designed as an editorial presentation rather than an infinite-scroll landing pag
   <br>
   Engineered by <b>Harsh Kumar</b>
 </div>
+
+## Recruiter experience
+
+- A printable résumé at `/resume` uses only the public portfolio information; review the wording and replace it with your preferred résumé when ready.
+- The archive can be filtered by discipline or searched by technology. Section URLs are shareable, and project pages have canonical URLs and a sitemap.
+- The contact form preserves drafts and supports an explicit mail-app or copy fallback. To enable direct email delivery, configure `RESEND_API_KEY` (server-only) and `CONTACT_FROM` (a verified Resend sender) in Vercel. Apply a deployment-level rate limit to `/api/contact` before enabling delivery. Never put provider credentials in a `NEXT_PUBLIC_*` variable. No email provider is required for the fallback.

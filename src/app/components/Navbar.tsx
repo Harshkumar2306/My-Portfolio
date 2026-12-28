@@ -21,7 +21,7 @@ export default function Navbar() {
           <Link href="#work" className={styles.link}>Work</Link>
           <Link href="#about" className={styles.link}>About</Link>
           <Link href="#contact" className={styles.cta}>
-            Let's Talk
+            Let&apos;s Talk
           </Link>
         </div>
       </motion.nav>

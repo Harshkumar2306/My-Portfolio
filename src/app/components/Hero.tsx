@@ -19,7 +19,7 @@ export default function Hero() {
         </h1>
         
         <p className={styles.subtitle}>
-          Whether you create, explore, or survive (or dig straight down), there's always a tale to tell from your coding sessions. Put that story on display with these deep-dive engineering case studies!
+          Whether you create, explore, or survive (or dig straight down), there&apos;s always a tale to tell from your coding sessions. Put that story on display with these deep-dive engineering case studies!
         </p>
         
         <div className={styles.actions}>

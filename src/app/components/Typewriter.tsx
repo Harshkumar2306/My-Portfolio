@@ -15,25 +15,27 @@ export default function Typewriter({ text, speed = 50, delay = 300, className, s
   const [showCursor, setShowCursor] = useState(true);
 
   useEffect(() => {
-    setDisplayed('');
+    let interval: ReturnType<typeof setInterval> | undefined;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
     let i = 0;
-
     const startTimeout = setTimeout(() => {
-      const interval = setInterval(() => {
-        if (i < text.length) {
-          setDisplayed(text.slice(0, i + 1));
-          i++;
-        } else {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setDisplayed(text);
+        setShowCursor(false);
+        return;
+      }
+      setDisplayed('');
+      setShowCursor(true);
+      interval = setInterval(() => {
+        i++;
+        setDisplayed(text.slice(0, i));
+        if (i >= text.length) {
           clearInterval(interval);
-          // Blink cursor for a bit then hide
-          setTimeout(() => setShowCursor(false), 2000);
+          hideTimer = setTimeout(() => setShowCursor(false), 2000);
         }
       }, speed);
-
-      return () => clearInterval(interval);
     }, delay);
-
-    return () => clearTimeout(startTimeout);
+    return () => { clearTimeout(startTimeout); clearInterval(interval); clearTimeout(hideTimer); };
   }, [text, speed, delay]);
 
   return (

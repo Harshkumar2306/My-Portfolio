@@ -58,7 +58,9 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
     <div
       className={`boot-overlay ${fading ? 'fading' : ''}`}
       onClick={skip}
+      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); skip(); } }}
       role="button"
+      tabIndex={0}
       aria-label="Skip intro sequence"
     >
       <div className="boot-terminal">

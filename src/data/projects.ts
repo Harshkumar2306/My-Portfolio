@@ -151,7 +151,7 @@ export const PROJECTS: ProjectData[] = [
       },
       {
         "label": "Reading Volume",
-        "value": "4.5B words",
+        "value": "4.5B tokens",
         "note": "Trained on 4.5 billion tokens of educational guides, code, science, and reference text."
       },
       {
@@ -288,7 +288,7 @@ export const PROJECTS: ProjectData[] = [
     "accent": "#0D9488",
     "visualType": "offline-escrow",
     "shortDesc": "Flutter payment app supporting offline QR and Nearby radio transfers, Hive persistence, and two-way cloud escrow sync.",
-    "summary": "Normal payment apps stop working the moment your Wi-Fi or mobile data drops \u2014 in subways, rural areas, or crowded events. HarshPay solves that problem. Built with Flutter, it lets two phones exchange money directly using QR codes or short-range Bluetooth / Wi-Fi Direct, keeps a safe record on both phones, and automatically settles every payment with the Harsh Bank cloud server as soon as either phone gets back online.",
+    "summary": "Normal payment apps stop working the moment your Wi-Fi or mobile data drops \u2014 in subways, rural areas, or crowded events. HarshPay solves that problem. Built with Flutter, it lets two phones exchange money directly using QR codes or short-range Bluetooth / Wi-Fi Direct, keeps a safe record on both phones, and records a pending transfer offline and reconciles it with Harsh Bank once both parties have synced matching receipts. This is a prototype using demo balances, not a regulated payment service.",
     "chips": [
       "Offline P2P",
       "QR + Nearby",
@@ -345,7 +345,7 @@ export const PROJECTS: ProjectData[] = [
       {
         "label": "Claim Window",
         "value": "24 Hours",
-        "note": "Offline payments stay safely locked and settle automatically once a phone reconnects."
+        "note": "Offline receipts remain pending until both sides sync matching records within the claim window."
       },
       {
         "label": "Auto-Sync",
@@ -465,7 +465,7 @@ export const PROJECTS: ProjectData[] = [
     "accent": "#2563EB",
     "visualType": "bank-ledger",
     "shortDesc": "Cloud ledger and web banking portal powering Harsh Pay with atomic offline escrow reconciliation and online UPI APIs.",
-    "summary": "Every offline payment app still needs a trustworthy home base once phones reconnect. Harsh Bank is that cloud ledger and web portal. Built with Next.js 16, MongoDB, and Clerk authentication, it creates user accounts, tracks regular and offline vault balances, verifies both sides of every offline receipt so nobody can cheat the system, and gives users a clean browser dashboard to review every transaction.",
+    "summary": "Every offline payment app still needs a trustworthy home base once phones reconnect. Harsh Bank is that cloud ledger and web portal. Built with Next.js 16, MongoDB, and Clerk authentication, it creates user accounts, tracks regular and offline vault balances, checks the matching receipts from both parties before settlement, and gives users a clean browser dashboard to review every transaction.",
     "chips": [
       "Next.js 16",
       "Escrow API",
@@ -677,8 +677,8 @@ export const PROJECTS: ProjectData[] = [
       },
       {
         "label": "12-Month Default Score",
-        "value": "96% AUC",
-        "note": "Strong separation between risky and healthy loans on the 16k time-split test set."
+        "value": "0.9595 ROC-AUC",
+        "note": "16k-row synthetic demo, out-of-time validation. Loan-disjoint ROC-AUC: 0.6527 (95% CI 0.598–0.711); the split matters."
       },
       {
         "label": "Automated Tests",
@@ -687,12 +687,17 @@ export const PROJECTS: ProjectData[] = [
       }
     ],
     "architectureMermaid": "graph LR\n  A[\"Raw CSV Pack & Servicer Updates\"] --> B[\"Schema Gate & Panel Feature Store (data.py)\"]\n  B --> C[\"14-Rule Profiler, MAD Outliers & PSI Drift (profiling.py)\"]\n  B --> D[\"Strict Time-Split & Leakage Gate\"]\n  D --> E[\"Calibrated HGB, RF & LightGBM Models (modeling.py)\"]\n  E --> F[\"Aalen-Johansen Survival & Markov Matrix (intelligence.py)\"]\n  E --> G[\"Isolation Forest & Rule Anomaly Queue\"]\n  E --> H[\"Monte Carlo Macro Stress Lab & TreeSHAP\"]\n  C --> G\n  G --> I[\"BM25 RAG & Policy-Gated Copilot (copilot.py)\"]\n  F --> J[\"Offline Control Tower & HTTP API (dashboard.py)\"]\n  H --> J\n  I --> J",
-    "chartTitle": "PREDICTION ACCURACY ACROSS LOAN OUTCOMES (AUC)",
+    "chartTitle": "DEMO ROC-AUC BY OUTCOME AND EVALUATION SPLIT",
     "visualDataPoints": [
       {
-        "label": "12-Month Default Prediction",
-        "numeric": 0.96,
-        "value": "0.960"
+        "label": "12-Month Default (Time Split)",
+        "numeric": 0.9595,
+        "value": "0.9595"
+      },
+      {
+        "label": "12-Month Default (Loan-Disjoint)",
+        "numeric": 0.6527,
+        "value": "0.6527"
       },
       {
         "label": "12-Month Early Payoff",
@@ -851,9 +856,9 @@ export const PROJECTS: ProjectData[] = [
         "note": "Translates all 12 directions between English, Hindi, Tamil, and Telugu."
       },
       {
-        "label": "Top Translation Quality",
-        "value": "34.2 BLEU",
-        "note": "Strong Hindi-to-English score (65.2 chrF++) trained cleanly on two T4 GPUs."
+        "label": "Best Validation Loss",
+        "value": "1.0593",
+        "note": "Reported for the active 113.29M checkpoint after five epochs; translation quality requires a held-out directional benchmark."
       },
       {
         "label": "Shared Vocabulary",
@@ -862,38 +867,10 @@ export const PROJECTS: ProjectData[] = [
       }
     ],
     "architectureMermaid": "graph LR\n    UI[\"React 18 + Vite SPA\"] -->|\"REST /api/*\"| API[\"FastAPI Router (routes.py)\"]\n    API -->|\"Translate & Attention\"| Engine[\"CustomMultilingualEngine\"]\n    API -->|\"TXT / PDF Parse\"| DocSvc[\"DocumentService (PyMuPDF)\"]\n    API -->|\"History & Stats\"| DB[(\"SQLite (SQLAlchemy)\")]\n    Engine -->|\"NFC + ByteLevel BPE\"| Tok[\"MultilingualSubwordTokenizer (24,576)\"]\n    Engine -->|\"KV-Cached Beam / Greedy\"| Model[\"ModernSeq2SeqTransformer (113.29M)\"]\n    Model -->|\"8 Layers\"| Enc[\"Pre-LN Encoder (RoPE + QK-Norm + SwiGLU)\"]\n    Model -->|\"4 Layers\"| Dec[\"Pre-LN Decoder (Cross-Attn + Soft-Cap 30.0)\"]",
-    "chartTitle": "TRANSLATION QUALITY BY DIRECTION (HIGHER IS BETTER)",
+    "chartTitle": "ENCODER–DECODER LAYER ALLOCATION",
     "visualDataPoints": [
-      {
-        "label": "Hindi \u2192 English",
-        "numeric": 65.19,
-        "value": "65.2 chrF++"
-      },
-      {
-        "label": "Tamil \u2192 English",
-        "numeric": 58.29,
-        "value": "58.3 chrF++"
-      },
-      {
-        "label": "Telugu \u2192 English",
-        "numeric": 49.61,
-        "value": "49.6 chrF++"
-      },
-      {
-        "label": "English \u2192 Hindi",
-        "numeric": 47.08,
-        "value": "47.1 chrF++"
-      },
-      {
-        "label": "Hindi \u2192 Tamil",
-        "numeric": 45.02,
-        "value": "45.0 chrF++"
-      },
-      {
-        "label": "Telugu \u2192 Tamil",
-        "numeric": 40.86,
-        "value": "40.9 chrF++"
-      }
+      { "label": "Encoder layers", "numeric": 8, "value": "8 layers" },
+      { "label": "Decoder layers", "numeric": 4, "value": "4 layers" }
     ],
     "pillars": [
       {
@@ -2022,7 +1999,7 @@ export const PROJECTS: ProjectData[] = [
     "fullTitle": "Axiom v1 \u2014 First Custom 114M Language Model",
     "tagline": "My first end-to-end AI language model built from scratch in PyTorch and trained on 7.5 billion tokens.",
     "category": "AI & LLMs",
-    "status": "Deployed \u00b7 v1",
+    "status": "Previous version",
     "accent": "#52525B",
     "visualType": "axiom-llm-v1",
     "shortDesc": "Custom 114M-parameter PyTorch GPT model trained on 7.5B tokens, served with FAISS/DuckDuckGo Hybrid RAG and FastAPI SSE.",
@@ -2050,7 +2027,7 @@ export const PROJECTS: ProjectData[] = [
       "GitHub Actions"
     ],
     "github": "https://github.com/Harshkumar2306/LLM2",
-    "live": "https://axiom0-gamma.vercel.app/",
+    "live": null,
     "extraLinks": [],
     "deploymentTargets": [
       "Vercel",

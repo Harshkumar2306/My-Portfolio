@@ -20,8 +20,8 @@ export default function ScrambleText({ text, duration = 1000, delay = 200, class
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setOutput(text);
-      return;
+      const frame = requestAnimationFrame(() => setOutput(text));
+      return () => cancelAnimationFrame(frame);
     }
 
     let raf: number;

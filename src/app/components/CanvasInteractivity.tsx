@@ -38,7 +38,7 @@ export default function CanvasInteractivity() {
         this.phase = Math.random() * Math.PI * 2;
       }
 
-      update(w: number, h: number, t: number) {
+      update(w: number, h: number) {
         if (this.x < 0 || this.x > w) this.vx *= -1;
         if (this.y < 0 || this.y > h) this.vy *= -1;
 
@@ -50,7 +50,7 @@ export default function CanvasInteractivity() {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         const interactionRadius = 180;
-        if (distance < interactionRadius) {
+        if (distance > 0 && distance < interactionRadius) {
           const forceDirectionX = dx / distance;
           const forceDirectionY = dy / distance;
           const force = (interactionRadius - distance) / interactionRadius;
@@ -90,7 +90,7 @@ export default function CanvasInteractivity() {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       for (let i = 0; i < particles.length; i++) {
-        particles[i].update(canvas.width, canvas.height, time);
+        particles[i].update(canvas.width, canvas.height);
         particles[i].draw(ctx, time);
 
         // Connect nearby particles — optimized distance check

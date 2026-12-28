@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig, useReducedMotion, type Variants } from 'framer-motion';
+import Link from 'next/link';
+import Image from 'next/image';
+import ContactForm from './components/ContactForm';
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight, FaInstagram, FaXTwitter, FaLocationDot, FaGlobe, FaChevronLeft, FaChevronRight, FaChevronUp, FaChevronDown } from 'react-icons/fa6';
 import IndiaMapComponent from '../components/IndiaMapComponent';
-import Typewriter from './components/Typewriter';
 import ScrambleText from './components/ScrambleText';
 import BootSequence from './components/BootSequence';
 import HudFrame from './components/HudFrame';
@@ -35,7 +37,7 @@ const TICKER_ITEMS = [
 /* ========================================
    Staggered Animation Variants
    ======================================== */
-const slideVariants: any = {
+const slideVariants: Variants = {
   initial: (dir: number = 1) => ({ opacity: 0, x: dir >= 0 ? 80 : -80 }),
   enter: {
     opacity: 1, x: 0,
@@ -47,12 +49,12 @@ const slideVariants: any = {
   })
 };
 
-const childVariants: any = {
+const childVariants: Variants = {
   initial: { opacity: 0, y: 20 },
   enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
-const cardVariants: any = {
+const cardVariants: Variants = {
   initial: { opacity: 0, y: 30, scale: 0.97 },
   enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
@@ -96,14 +98,14 @@ const Sheen = () => <span className="sheen" aria-hidden="true" />;
    ======================================== */
 function ProgressIndicator({ current, total, onNavigate }: { current: number; total: number; onNavigate: (i: number) => void }) {
   return (
-    <div className="progress-bar" role="tablist" aria-label="Section progress">
+    <div className="progress-bar" role="navigation" aria-label="Section progress">
       {Array.from({ length: total }).map((_, i) => (
-        <div
+        <button
+          type="button"
           key={i}
           className="progress-segment"
           onClick={() => onNavigate(i)}
-          role="tab"
-          aria-selected={i === current}
+          aria-current={i === current ? 'step' : undefined}
           aria-label={SECTION_META[i].label}
           title={SECTION_META[i].label}
         >
@@ -111,7 +113,7 @@ function ProgressIndicator({ current, total, onNavigate }: { current: number; to
             className="progress-segment-fill"
             style={{ transform: i <= current ? 'scaleX(1)' : 'scaleX(0)' }}
           />
-        </div>
+        </button>
       ))}
     </div>
   );
@@ -122,60 +124,55 @@ function ProgressIndicator({ current, total, onNavigate }: { current: number; to
    ======================================== */
 export default function Home() {
   const [currentSection, setCurrentSection] = useState(0);
+  const reduceMotion = useReducedMotion();
   const [direction, setDirection] = useState(1);
   const [booted, setBooted] = useState(true);
   const [wipeKey, setWipeKey] = useState(0);
   const totalSections = SECTION_META.length;
 
-  // Boot gate + deep link support
+  // Read browser-only state after hydration. The timer is cancellable on unmount.
   useEffect(() => {
-    if (!sessionStorage.getItem('hk-booted')) setBooted(false);
-
-    const params = new URLSearchParams(window.location.search);
-    const sec = params.get('section');
-    if (sec) {
-      const n = parseInt(sec, 10);
-      if (!isNaN(n)) setCurrentSection(Math.min(Math.max(n, 0), totalSections - 1));
-    }
+    const timer = window.setTimeout(() => {
+      if (!sessionStorage.getItem('hk-booted') && !window.location.search && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setBooted(false);
+      const section = new URLSearchParams(window.location.search).get('section');
+      if (section !== null) {
+        const n = Number(section);
+        if (Number.isInteger(n)) setCurrentSection(Math.min(Math.max(n, 0), totalSections - 1));
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [totalSections]);
 
-  const triggerWipe = () => setWipeKey((k) => k + 1);
-
+  // Keep shareable URLs synchronized without adding a browser history entry for every swipe.
   const goTo = useCallback((i: number) => {
-    setCurrentSection((prev) => {
-      if (i === prev) return prev;
-      setDirection(i > prev ? 1 : -1);
-      triggerWipe();
-      return i;
-    });
-  }, []);
+    const next = Math.min(Math.max(i, 0), totalSections - 1);
+    if (next === currentSection) return;
+    setDirection(next > currentSection ? 1 : -1);
+    if (!reduceMotion) setWipeKey((k) => k + 1);
+    setCurrentSection(next);
+    const url = new URL(window.location.href);
+    if (next === 0) url.searchParams.delete('section');
+    else url.searchParams.set('section', String(next));
+    window.history.replaceState(null, '', url);
+  }, [currentSection, reduceMotion, totalSections]);
 
-  const nextSection = useCallback(() => {
-    setDirection(1);
-    triggerWipe();
-    setCurrentSection((prev) => (prev + 1) % totalSections);
-  }, [totalSections]);
-
-  const prevSection = useCallback(() => {
-    setDirection(-1);
-    triggerWipe();
-    setCurrentSection((prev) => (prev - 1 + totalSections) % totalSections);
-  }, [totalSections]);
+  const nextSection = useCallback(() => goTo((currentSection + 1) % totalSections), [goTo, currentSection, totalSections]);
+  const prevSection = useCallback(() => goTo((currentSection - 1 + totalSections) % totalSections), [goTo, currentSection, totalSections]);
 
   // Keyboard navigation: arrows + number keys (ignore when typing in inputs)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+      if (target?.closest('input, textarea, select, [contenteditable=true]') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !booted) {
         return;
       }
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSection();
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSection();
+      if (e.key === 'ArrowRight') { e.preventDefault(); nextSection(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSection(); }
       else if (/^[1-5]$/.test(e.key)) goTo(parseInt(e.key, 10) - 1);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [nextSection, prevSection, goTo]);
+  }, [nextSection, prevSection, goTo, booted]);
 
   // Horizontal two-finger trackpad swipe navigation (strictly ignores vertical scroll)
   useEffect(() => {
@@ -248,6 +245,7 @@ export default function Home() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <main
       style={{ overflow: 'hidden', height: '100dvh', display: 'flex', flexDirection: 'column', position: 'relative', overscrollBehaviorX: 'none' }}
       onTouchStart={handleTouchStart}
@@ -323,17 +321,18 @@ export default function Home() {
 
       {/* Navigation Bar */}
       <nav className="navbar">
-          <div className="logo" style={{ cursor: 'none', zIndex: 10, position: 'relative', display: 'flex', alignItems: 'center', gap: '8px' }} onClick={() => goTo(0)}>
-            <img src="https://static.moxtcontent.com/public/resource/ai/gen/77c93b90-258c-4d44-a251-10b121f882e6.jpeg" alt="Harsh Kumar" style={{ width: '32px', height: '32px', borderRadius: '6px', objectFit: 'cover', border: '1px solid rgba(0,0,0,0.1)' }} />
+          <button type="button" className="logo logo-home" aria-label="Go to Origin" onClick={() => goTo(0)}>
+            <Image unoptimized width={32} height={32} src="https://static.moxtcontent.com/public/resource/ai/gen/77c93b90-258c-4d44-a251-10b121f882e6.jpeg" alt="Harsh Kumar" style={{ width: '32px', height: '32px', borderRadius: '6px', objectFit: 'cover', border: '1px solid rgba(0,0,0,0.1)' }} />
             <div className="logo-text">
               HARSH<span style={{ fontWeight: 400 }}>KUMAR</span>
             </div>
-          </div>
+          </button>
 
           <div className="nav-actions">
             <span className="label mono" style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>
               {String(currentSection + 1).padStart(2, '0')} / {String(totalSections).padStart(2, '0')} — {SECTION_META[currentSection].label.toUpperCase()}
             </span>
+            <Link href="/resume" className="resume-nav-link label">RESUME</Link>
             <button onClick={() => goTo(4)} className="submit-btn" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'inherit' }}>
               CONTACT <FaArrowRight size={14} />
             </button>
@@ -360,15 +359,21 @@ export default function Home() {
                 <div className="container">
                   <motion.div variants={childVariants} style={{ display: 'inline-block' }}>
                     <div className="hero-brackets">
-                      <h1 className="title glitch-title" data-text="Digital Architect" style={{ marginBottom: 0, padding: '0 10px' }}>
-                        <ScrambleText text="Digital Architect" duration={1100} delay={booted ? 300 : 2100} />
+                      <h1 aria-label="Harsh Kumar — Digital Architect" className="title glitch-title" data-text="Digital Architect" style={{ marginBottom: 0, padding: '0 10px' }}>
+                        <span aria-hidden="true"><ScrambleText text="Digital Architect" duration={1100} delay={300} /></span>
                       </h1>
                     </div>
                   </motion.div>
                   <motion.div variants={childVariants}>
                     <p className="subtitle" style={{ marginBottom: 'var(--space-1)' }}>
-                      <Typewriter text="Harsh Kumar | India" speed={60} delay={400} />
+                      Harsh Kumar · Software Engineer &amp; AI/ML Developer
                     </p>
+                  </motion.div>
+
+                  <motion.div variants={childVariants} className="hero-actions">
+                    <button type="button" className="submit-btn" onClick={() => goTo(1)}>VIEW PROJECTS <FaArrowRight size={13} /></button>
+                    <Link className="resume-nav-link label" href="/resume">VIEW RÉSUMÉ</Link>
+                    <span className="hero-availability">B.Tech CSE (AI/ML) · 2027</span>
                   </motion.div>
 
                   <motion.div variants={childVariants} className="kbd-hint" aria-hidden="true">
@@ -383,7 +388,7 @@ export default function Home() {
                       <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>Where it started</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                         <p>Curiosity has always been a little dangerous for me. I see an app work and immediately want to know <em>how</em>, usually by pulling it apart until it breaks and rebuilding it my own way.</p>
-                        <p>Calling an API is easy. Building the thing behind the API is the fun part. That&apos;s where things get messy, stubborn, and genuinely interesting.</p>
+                        <p>I enjoy building the systems behind the API. That&apos;s where things get messy, stubborn, and genuinely interesting.</p>
                         <p>Somewhere along the way, that habit turned into building software from the ground up instead of settling for shortcuts.</p>
                       </div>
                     </div>
@@ -392,7 +397,7 @@ export default function Home() {
                       <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What keeps me up</h3>
                       <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                         <p>I like problems that don&apos;t have a tutorial waiting for you.</p>
-                        <p>Lately that has meant training my own AI models from scratch: a 476M-parameter assistant, a translator for English, Hindi, Tamil, and Telugu, a wallet that moves money with zero internet, a live air traffic radar, and video calls that go straight peer-to-peer.</p>
+                        <p>Lately that has meant training my own AI models from scratch: a 476M-parameter assistant, a translator for English, Hindi, Tamil, and Telugu, an offline-first payment prototype with deferred cloud settlement, a live air traffic radar, and video calls that go straight peer-to-peer.</p>
                         <p>Different worlds, same itch. Figure out the hard part, build it cleanly, and ship it so people can actually try it.</p>
                       </div>
                     </div>
@@ -540,7 +545,7 @@ export default function Home() {
                    <motion.div variants={childVariants} style={{ textAlign: 'center', marginBottom: 'var(--space-4)' }}>
                       <h2 className="title section-title glitch-title" data-text="LET'S TALK" style={{ marginBottom: 0 }}>LET&apos;S TALK</h2>
                      <p className="label label-muted">BUILDING SOMETHING AMBITIOUS?</p>
-                     <p className="body-text" style={{ marginTop: 'var(--space-1)' }}>Whether it&apos;s an AI/ML role, research collaboration, or a tough engineering problem—reach out.</p>
+                     <p className="body-text" style={{ marginTop: 'var(--space-1)' }}>Open to software engineering, AI/ML roles, and research collaborations. Get in touch.</p>
                    </motion.div>
 
                    <motion.div variants={childVariants} className="grid-2 contact-grid">
@@ -549,13 +554,13 @@ export default function Home() {
                        <div style={{ marginBottom: 'var(--space-2)' }}>
                          <p className="label label-muted" style={{ marginBottom: 'var(--space-1)' }}>CONNECT</p>
                          <div className="contact-links">
-                           <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href="https://linkedin.com/in/harsh-kumar-17b839291" target="_blank" className="body-text contact-link">
+                           <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href="https://linkedin.com/in/harsh-kumar-17b839291" target="_blank" rel="noopener noreferrer" className="body-text contact-link">
                              <FaLinkedin /> LinkedIn
                            </motion.a>
-                           <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href="https://www.instagram.com/har_sh0o23/" target="_blank" className="body-text contact-link">
+                           <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href="https://www.instagram.com/har_sh0o23/" target="_blank" rel="noopener noreferrer" className="body-text contact-link">
                              <FaInstagram /> Instagram
                            </motion.a>
-                           <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href="https://x.com/harsh0o23" target="_blank" className="body-text contact-link">
+                           <motion.a whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }} href="https://x.com/harsh0o23" target="_blank" rel="noopener noreferrer" className="body-text contact-link">
                              <FaXTwitter /> X
                            </motion.a>
                          </div>
@@ -581,35 +586,7 @@ export default function Home() {
                           <CornerTicks />
                           <div className="award-card" style={{ padding: 'var(--space-4)' }}>
                             <Sheen />
-                            <form
-                              onSubmit={(e) => {
-                                e.preventDefault();
-                                const form = e.currentTarget;
-                                const data = new FormData(form);
-                                const name = String(data.get('name') || '').trim();
-                                const email = String(data.get('email') || '').trim();
-                                const message = String(data.get('message') || '').trim();
-                                const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-                                const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-                                window.location.href = `mailto:kumarharsh2306@gmail.com?subject=${subject}&body=${body}`;
-                                form.reset();
-                              }}
-                              style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}
-                            >
-                              <div>
-                                <label className="label" style={{ display: 'block', marginBottom: '4px' }}>NAME_</label>
-                                <input name="name" type="text" required placeholder="Your name" className="hud-input" />
-                              </div>
-                              <div>
-                                <label className="label" style={{ display: 'block', marginBottom: '4px' }}>EMAIL_</label>
-                                <input name="email" type="email" required placeholder="you@company.com" className="hud-input" />
-                              </div>
-                              <div>
-                                <label className="label" style={{ display: 'block', marginBottom: '4px' }}>MESSAGE_</label>
-                                <textarea name="message" required placeholder="What are you working on?" rows={2} className="hud-input" style={{ resize: 'none' }}></textarea>
-                              </div>
-                              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" className="submit-btn" style={{ marginTop: 'var(--space-1)', alignSelf: 'flex-start' }}>SEND_MESSAGE</motion.button>
-                            </form>
+                            <ContactForm />
                           </div>
                        </div>
                      </motion.div>
@@ -629,10 +606,10 @@ export default function Home() {
       <footer className="footer-layout">
         <LiveClock />
         <div className="footer-center">
-           <a href="https://www.linkedin.com/in/harsh-kumar-17b839291" target="_blank" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+           <a href="https://www.linkedin.com/in/harsh-kumar-17b839291" target="_blank" rel="noopener noreferrer" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
              <FaLinkedin size={18} /> LINKEDIN
            </a>
-           <a href="https://github.com/Harshkumar2306" target="_blank" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+           <a href="https://github.com/Harshkumar2306" target="_blank" rel="noopener noreferrer" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
              <FaGithub size={18} /> GITHUB
            </a>
            <a href="mailto:kumarharsh2306@gmail.com" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -642,5 +619,6 @@ export default function Home() {
         <div className="label mono" style={{ opacity: 0.5, fontSize: '0.65rem' }}>HK</div>
       </footer>
     </main>
+    </MotionConfig>
   );
 }

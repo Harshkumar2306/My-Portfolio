@@ -8,6 +8,9 @@ interface Particle {
   x: number;
   y: number;
   color: string;
+  dx: number;
+  dy: number;
+  rotation: number;
 }
 
 export default function ParticleSystem() {
@@ -31,7 +34,10 @@ export default function ParticleSystem() {
             id: Date.now() + i,
             x: e.clientX,
             y: e.clientY,
-            color: colors[Math.floor(Math.random() * colors.length)]
+            color: colors[Math.floor(Math.random() * colors.length)],
+            dx: Math.random() * 200 - 100,
+            dy: Math.random() * 200,
+            rotation: Math.random() * 360
           });
         }
         
@@ -61,11 +67,11 @@ export default function ParticleSystem() {
               scale: 1 
             }}
             animate={{ 
-              x: p.x + (Math.random() * 200 - 100), 
-              y: p.y + (Math.random() * 200 - 100) + 100, // Gravity effect
+              x: p.x + p.dx,
+              y: p.y + p.dy, // Gravity effect
               opacity: 0,
               scale: 0,
-              rotate: Math.random() * 360
+              rotate: p.rotation
             }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}

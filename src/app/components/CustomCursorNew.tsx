@@ -12,7 +12,7 @@ export default function CustomCursor() {
   useEffect(() => {
     // Detect touch devices
     const checkTouch = () => {
-      setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+      setIsTouchDevice(!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     };
     checkTouch();
     if (isTouchDevice) return;
@@ -24,7 +24,7 @@ export default function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
     };
 
     const handleMouseLeave = () => setIsVisible(false);
@@ -78,7 +78,7 @@ export default function CustomCursor() {
       document.removeEventListener('mouseover', handleMouseOver);
       cancelAnimationFrame(raf);
     };
-  }, [isTouchDevice, isVisible]);
+  }, [isTouchDevice]);
 
   if (isTouchDevice) return null;
 
