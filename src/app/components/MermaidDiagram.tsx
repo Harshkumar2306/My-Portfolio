@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useId, useState } from 'react';
-import mermaid from 'mermaid';
+import { useEffect, useId, useRef, useState } from 'react';
 import { FaExpand, FaCompress } from 'react-icons/fa6';
 
 let initialized = false;
 
-function ensureMermaidInit() {
+function ensureMermaidInit(mermaid: typeof import('mermaid').default) {
   if (initialized) return;
   mermaid.initialize({
     startOnLoad: false,
-    securityLevel: 'loose',
+    securityLevel: 'strict',
     theme: 'base',
     themeVariables: {
       fontFamily: 'Inter, system-ui, sans-serif',
@@ -44,15 +43,18 @@ export default function MermaidDiagram({
   const reactId = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [svg, setSvg] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const expandRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let active = true;
-    ensureMermaidInit();
     const renderId = `mmd-${reactId}-${Date.now()}`;
 
-    mermaid
-      .render(renderId, chart)
+    import('mermaid')
+      .then(({ default: mermaid }) => {
+        ensureMermaidInit(mermaid);
+        return mermaid.render(renderId, chart);
+      })
       .then((res) => {
         if (!active) return;
         setSvg(res.svg);
@@ -92,8 +94,10 @@ export default function MermaidDiagram({
           <button
             type="button"
             className="blueprint-zoom-btn"
-            onClick={() => setExpanded(true)}
+            ref={expandRef}
+            onClick={() => dialogRef.current?.showModal()}
             aria-label="Expand architecture diagram"
+            aria-haspopup="dialog"
           >
             <FaExpand size={11} /> EXPAND
           </button>
@@ -101,24 +105,25 @@ export default function MermaidDiagram({
         <div className="blueprint-canvas">{body}</div>
       </div>
 
-      {expanded && (
-        <div className="blueprint-modal" role="dialog" aria-modal="true" onClick={() => setExpanded(false)}>
-          <div className="blueprint-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <div className="blueprint-frame-bar">
-              <span className="label mono" style={{ fontSize: '0.72rem' }}>{title} — FULL VIEW</span>
-              <button
-                type="button"
-                className="blueprint-zoom-btn"
-                onClick={() => setExpanded(false)}
-                aria-label="Close expanded diagram"
-              >
-                <FaCompress size={11} /> CLOSE
-              </button>
-            </div>
-            <div className="blueprint-modal-canvas">{body}</div>
+      <dialog
+        ref={dialogRef}
+        className="blueprint-dialog"
+        aria-label={title + ' — full architecture diagram'}
+        onClose={() => expandRef.current?.focus()}
+        onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}
+      >
+        <div className="blueprint-modal-inner">
+          <div className="blueprint-frame-bar">
+            <span className="label mono" style={{ fontSize: '0.72rem' }}>{title} — FULL VIEW</span>
+            <button type="button" autoFocus className="blueprint-zoom-btn" onClick={() => dialogRef.current?.close()} aria-label="Close expanded diagram">
+              <FaCompress size={11} /> CLOSE
+            </button>
+          </div>
+          <div className="blueprint-modal-canvas">
+            {svg ? <div className="mermaid-svg-wrap" dangerouslySetInnerHTML={{ __html: svg.replaceAll(reactId, reactId + '-expanded') }} /> : body}
           </div>
         </div>
-      )}
+      </dialog>
     </>
   );
 }

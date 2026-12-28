@@ -1,27 +1,18 @@
 "use client";
 
-import { useEffect, useState } from 'react';
 import styles from './CloudBackground.module.css';
 
+// Deterministic placements avoid hydration mismatches and render-time randomness.
+const clouds = Array.from({ length: 8 }, (_, i) => ({
+  id: i,
+  top: `${(i * 17 + 9) % 70}%`,
+  duration: `${40 + (i * 13) % 40}s`,
+  delay: `-${(i * 29) % 100}s`,
+  scale: 0.5 + (i * 0.19) % 0.5,
+  opacity: 0.4 + (i * 0.13) % 0.4,
+}));
+
 export default function CloudBackground() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
-  // Create an array of clouds with random starting positions and speeds
-  const clouds = Array.from({ length: 8 }).map((_, i) => ({
-    id: i,
-    top: `${Math.floor(Math.random() * 70)}%`,
-    duration: `${Math.floor(Math.random() * 40) + 40}s`,
-    delay: `-${Math.floor(Math.random() * 100)}s`,
-    scale: Math.random() * 0.5 + 0.5,
-    opacity: Math.random() * 0.4 + 0.4
-  }));
-
   return (
     <div className={styles.sky}>
       {clouds.map((cloud) => (

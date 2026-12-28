@@ -15,8 +15,10 @@ const jbMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://harsh-kumar-blush.vercel.app"),
+  alternates: { canonical: "/" },
   title: {
-    default: "Harsh Kumar — Digital Architect",
+    default: "Harsh Kumar — Software Engineer & AI/ML Developer",
     template: "%s — Harsh Kumar",
   },
   description:
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Harsh Kumar" }],
   openGraph: {
-    title: "Harsh Kumar — Digital Architect",
+    title: "Harsh Kumar — Software Engineer & AI/ML Developer",
     description:
       "Engineering portfolio of Harsh Kumar — custom PyTorch LLMs, multilingual NMT, FinTech systems, and real-time architectures.",
     type: "website",

@@ -29,6 +29,7 @@ export default function CaseStudyView({
   related: ProjectData | null;
 }) {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const maxNumeric = Math.max(
     ...project.visualDataPoints.map((d) => (typeof d.numeric === 'number' ? d.numeric : 0)),
@@ -39,10 +40,11 @@ export default function CaseStudyView({
     if (!project.codeSnippet?.code) return;
     try {
       await navigator.clipboard.writeText(project.codeSnippet.code);
+      setCopyError(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // ignore clipboard errors
+      setCopyError(true);
     }
   };
 
@@ -290,7 +292,7 @@ export default function CaseStudyView({
                   </div>
                   <code className="cs-code-filename mono">{project.codeSnippet.filename}</code>
                   <button type="button" className="cs-copy-btn mono" onClick={handleCopy}>
-                    {copied ? <><FaCheck size={10} /> COPIED</> : <><FaCopy size={10} /> COPY</>}
+                    {copied ? <><FaCheck size={10} /> COPIED</> : <><FaCopy size={10} /> {copyError ? "COPY FAILED — SELECT TEXT" : "COPY"}</>}
                   </button>
                 </div>
                 <pre className="cs-code-pre mono">
