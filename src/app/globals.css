@@ -842,8 +842,8 @@ a {
   to { transform: translateX(-50%); }
 }
 
-@keyframes radarSpin { to { transform: rotate(360deg); } }
-@keyframes radarSpinRev { to { transform: rotate(-360deg); } }
+@keyframes radarSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes radarSpinRev { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
 
 @keyframes sheenSweep {
   from { left: -60%; }
@@ -2503,7 +2503,20 @@ a {
   border: 1px solid rgba(26,26,26,.17);
   border-radius: 3px;
   padding: clamp(18px, 2.3vw, 28px);
-  box-shadow: 0 3px 12px rgba(26,26,26,.035);
+  box-shadow: 6px 6px 0 var(--bg-offset);
+  transition: translate .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .timeline-card:hover {
+    translate: 3px 3px;
+    box-shadow: 3px 3px 0 var(--bg-offset), 0 8px 30px rgba(0,0,0,.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-card { transition: none; }
+  .timeline-card:hover { translate: none; }
 }
 
 .timeline-card h3 {
@@ -2772,8 +2785,10 @@ button:not(:disabled), a[href] { cursor: pointer; }
 }
 .portfolio-content:focus-visible { outline-offset: -2px; }
 .portfolio-content[data-section="origin"],
+.portfolio-content[data-section="stack"],
 .portfolio-content[data-section="contact"] { scrollbar-width: none; }
 .portfolio-content[data-section="origin"]::-webkit-scrollbar,
+.portfolio-content[data-section="stack"]::-webkit-scrollbar,
 .portfolio-content[data-section="contact"]::-webkit-scrollbar { display: none; }
 .slide-content, .slide-content-hero, .slide-content-contact {
   height: auto;
@@ -2799,8 +2814,8 @@ button:not(:disabled), a[href] { cursor: pointer; }
   overflow: hidden;
   contain: paint;
 }
-.radar-ring.r1 { width: min(55vw, 540px); height: min(55vw, 540px); margin: 0; transform: translate(-50%,-50%); animation: none; }
-.radar-ring.r2 { width: min(72vw, 700px); height: min(72vw, 700px); margin: 0; transform: translate(-50%,-50%); animation: none; }
+.radar-ring.r1 { width: min(55vw, 540px); height: min(55vw, 540px); margin: 0; transform: translate(-50%,-50%); animation: radarSpin 40s linear infinite; }
+.radar-ring.r2 { width: min(72vw, 700px); height: min(72vw, 700px); margin: 0; transform: translate(-50%,-50%); animation: radarSpinRev 60s linear infinite; }
 
 .hero-section { text-align: center; padding: clamp(12px, 2.8cqh, 32px) 0; }
 .hero-container { max-width: 1110px; }
@@ -2878,4 +2893,12 @@ button:not(:disabled), a[href] { cursor: pointer; }
 @media (max-width: 599px) {
   .resume-download-actions { width: 100%; }
   .resume-download-actions a { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+
+/* Preserve the entire architecture map; center it without excess outer spacing.
+   Auto margins keep all cards reachable if a small viewport cannot fit them. */
+.portfolio-content[data-section="stack"] .slide-content { padding-block: 0; }
+.portfolio-content[data-section="stack"] .slide-content > .section {
+  margin-block: auto;
+  padding-block: 8px;
 }
