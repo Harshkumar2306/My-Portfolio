@@ -1,28 +1,14 @@
 "use client";
 
-import { useRef, useCallback, useState } from 'react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaGithub, FaGlobe, FaArrowRight } from 'react-icons/fa6';
 import { PROJECTS, PROJECT_CATEGORIES, type ProjectCategory, type ProjectData } from '@/data/projects';
 
-const childVariants = {
-  initial: { opacity: 0, y: 20 },
-  enter: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
 const cardVariants = {
-  initial: { opacity: 0, y: 30, scale: 0.97 },
-  enter: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-  },
+  initial: { opacity: 0.92 },
+  enter: { opacity: 1, transition: { duration: 0.18 } },
 };
 
 const CornerTicks = () => (
@@ -34,38 +20,12 @@ const CornerTicks = () => (
 const Sheen = () => <span className="sheen" aria-hidden="true" />;
 
 function ArchiveCard({ proj }: { proj: ProjectData }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-0.5, 0.5], [4, -4]);
-  const rotateY = useTransform(x, [-0.5, 0.5], [-4, 4]);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!ref.current || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-    const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  }, [x, y]);
-
-  const handleMouseLeave = useCallback(() => {
-    x.set(0);
-    y.set(0);
-  }, [x, y]);
-
   return (
     <motion.div variants={cardVariants}>
       <div className="award-card-container">
         <div className="award-card-offset"></div>
         <CornerTicks />
-        <motion.div
-          ref={ref}
-          className="award-card magnetic-card"
-          style={{ rotateX, rotateY }}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          whileHover={{ x: 4, y: 4 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        >
+        <div className="award-card archive-project-card">
           <Sheen />
           <div className="project-card-header">
             <div>
@@ -76,7 +36,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
             </div>
             <div className="project-card-actions">
               <motion.a
-                whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
+                whileHover={{ backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
                 href={proj.github}
                 aria-label={`GitHub repository for ${proj.title}`}
                 target="_blank"
@@ -97,7 +57,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
               </motion.a>
               {proj.live && (
                 <motion.a
-                  whileHover={{ y: -2, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
+                  whileHover={{ backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
                   href={proj.live}
                   aria-label={`Live demo of ${proj.title}`}
                   target="_blank"
@@ -129,7 +89,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
               {proj.tech.slice(0, 3).map((t) => (
                 <motion.span
                   key={t}
-                  whileHover={{ scale: 1.05, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
+                  whileHover={{ backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
                   className="label label-muted"
                   style={{
                     border: '1px solid rgba(0,0,0,0.1)',
@@ -141,7 +101,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
                 </motion.span>
               ))}
             </div>
-            <motion.div whileHover={{ x: 6 }}>
+            <div>
               <Link
                 href={`/projects/${proj.id}?from=1`}
                 aria-label={`Read case study for ${proj.title}`}
@@ -156,9 +116,9 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
               >
                 CASE STUDY <FaArrowRight size={14} />
               </Link>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </motion.div>
   );
@@ -173,13 +133,12 @@ export default function ProjectArchives() {
     (!search || [project.title, project.shortDesc, project.category, ...project.fullStack].join(' ').toLowerCase().includes(search))
   );
   return (
-    <div className="container project-scroll-area" style={{ paddingBottom: 'var(--space-2)' }}>
-      <motion.div variants={childVariants} style={{ textAlign: 'center', marginTop: 'var(--space-2)', marginBottom: 'var(--space-4)' }}>
+    <div className="container project-scroll-area archive-container">
+      <div className="archive-heading">
         <h2 className="title section-title" style={{ marginBottom: 0 }}>
           PROJECT ARCHIVES
         </h2>
-        <p className="label label-muted">Engineering case studies</p>
-      </motion.div>
+      </div>
 
       <div className="archive-tools">
         <div className="archive-filters" role="group" aria-label="Filter projects by category">
@@ -187,13 +146,13 @@ export default function ProjectArchives() {
             <button key={name} type="button" aria-pressed={category === name} className="archive-filter label" onClick={() => setCategory(name)}>{name}</button>
           ))}
         </div>
-        <div className="archive-search">
+        <div className="archive-search-row">
           <label className="sr-only" htmlFor="archive-search">Search projects</label>
           <input id="archive-search" type="search" className="hud-input" placeholder="Search projects or technologies" value={query} onChange={(event) => setQuery(event.target.value)} />
           <span role="status" className="label label-muted">{filtered.length} of {PROJECTS.length} projects</span>
         </div>
       </div>
-      <div className="grid-2">
+      <div className="grid-2 archive-grid">
         {filtered.map((proj) => <ArchiveCard key={proj.id} proj={proj} />)}
       </div>
       {filtered.length === 0 && <p className="body-text archive-empty">No projects match. <button type="button" className="archive-filter label" onClick={() => { setCategory('All'); setQuery(''); }}>Clear filters</button></p>}

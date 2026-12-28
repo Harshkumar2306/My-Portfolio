@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence, MotionConfig, type Variants } from 'framer-motion';
+import { motion, MotionConfig, type Variants } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import ContactForm from './components/ContactForm';
@@ -26,26 +26,16 @@ const SECTION_META = [
    Staggered Animation Variants
    ======================================== */
 const slideVariants: Variants = {
-  initial: (dir: number = 1) => ({ opacity: 0, x: dir >= 0 ? 14 : -14 }),
-  enter: {
-    opacity: 1, x: 0,
-    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.035 }
-  },
-  exit: (dir: number = 1) => ({
-    opacity: 0, x: dir >= 0 ? -14 : 14,
-    transition: { duration: 0.18, ease: "easeIn" }
-  })
+  initial: { opacity: 0.88 },
+  enter: { opacity: 1, transition: { duration: 0.22, ease: 'easeOut' } },
 };
 
 const childVariants: Variants = {
-  initial: { opacity: 0, y: 8 },
-  enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+  initial: { opacity: 0.92 },
+  enter: { opacity: 1, transition: { duration: 0.18 } },
 };
 
-const cardVariants: Variants = {
-  initial: { opacity: 0, y: 10, scale: 0.99 },
-  enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
-};
+const cardVariants = childVariants;
 
 /* ========================================
    Live Clock Component
@@ -108,7 +98,6 @@ function ProgressIndicator({ current, total, onNavigate }: { current: number; to
    ======================================== */
 export default function Home() {
   const [currentSection, setCurrentSection] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [booted, setBooted] = useState(true);
   const totalSections = SECTION_META.length;
 
@@ -131,7 +120,6 @@ export default function Home() {
   const goTo = useCallback((i: number) => {
     const next = Math.min(Math.max(i, 0), totalSections - 1);
     if (next === currentSection) return;
-    setDirection(next > currentSection ? 1 : -1);
     setCurrentSection(next);
     const url = new URL(window.location.href);
     if (next === 0) url.searchParams.delete('section');
@@ -294,59 +282,36 @@ export default function Home() {
       <ProgressIndicator current={currentSection} total={totalSections} onNavigate={goTo} />
 
       {/* Main Slider Content */}
-      <div className="portfolio-content">
-        <AnimatePresence custom={direction} mode="wait">
+      <div key={currentSection} className="portfolio-content" data-section={SECTION_META[currentSection].id} role="region" aria-label={SECTION_META[currentSection].label} tabIndex={0}>
 
           {/* SECTION 0: HERO & ABOUT */}
           {currentSection === 0 && (
-            <motion.div key="sec0" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-hero">
+            <motion.div key="sec0" variants={slideVariants} initial="initial" animate="enter" className="slide-content slide-content-hero">
               {/* Radar rings backdrop */}
               <div className="radar-wrap" aria-hidden="true">
                 <div className="radar-ring r1"><span className="blip" /></div>
                 <div className="radar-ring r2" />
               </div>
               <div className="section-number">01</div>
-              <section className="section" style={{ textAlign: 'center', paddingTop: '10px', paddingBottom: '0px', position: 'relative', zIndex: 1 }}>
-                <div className="container">
-                  <motion.div variants={childVariants} style={{ display: 'inline-block' }}>
-                    <div className="hero-brackets">
-                      <h1 aria-label="Harsh Kumar — Digital Architect" className="title" style={{ marginBottom: 0, padding: '0 10px' }}>
-                        Digital Architect
-                      </h1>
+              <section className="section hero-section">
+                <div className="container hero-container">
+                  <motion.div variants={childVariants} className="hero-introduction">
+                    <p className="hero-eyebrow">Harsh Kumar · Software Engineer &amp; AI/ML Developer</p>
+                    <h1 className="title hero-headline">Building beyond the demo.</h1>
+                    <p className="hero-lede">I turn complex ideas into working software, from custom AI models to resilient backend systems and real-time applications.</p>
+                    <div className="hero-actions">
+                      <button type="button" className="submit-btn" onClick={() => goTo(1)}>EXPLORE PROJECTS <FaArrowRight size={13} /></button>
+                      <Link className="resume-nav-link label" href="/resume">VIEW RÉSUMÉ</Link>
                     </div>
                   </motion.div>
-                  <motion.div variants={childVariants}>
-                    <p className="subtitle" style={{ marginBottom: 'var(--space-1)' }}>
-                      Harsh Kumar · Software Engineer &amp; AI/ML Developer
-                    </p>
-                  </motion.div>
-
-                  <motion.div variants={childVariants} className="hero-actions">
-                    <button type="button" className="submit-btn" onClick={() => goTo(1)}>VIEW PROJECTS <FaArrowRight size={13} /></button>
-                    <Link className="resume-nav-link label" href="/resume">VIEW RÉSUMÉ</Link>
-                    <span className="hero-availability">B.Tech CSE (AI/ML) · 2027</span>
-                  </motion.div>
-
-                  <motion.div variants={childVariants} className="kbd-hint" aria-hidden="true">
-                    <span className="kbd-desktop"><kbd>←</kbd> <kbd>→</kbd> navigate</span>
-                    <span className="kbd-desktop"><kbd>1–5</kbd> jump</span>
-                    <span>swipe ← →</span>
-                  </motion.div>
-
-                  <motion.div variants={childVariants} className="grid-2" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: 'var(--space-3) 0', marginTop: 'var(--space-2)', textAlign: 'left', gap: 'var(--space-4)' }}>
+                  <motion.div variants={childVariants} className="grid-2 hero-notes">
                     <div>
-                      <h3 className="intro-heading">About me</h3>
-                      <div className="body-text intro-copy">
-                        <p>I’m Harsh Kumar, a Computer Science and Engineering student specializing in AI and machine learning at SRM University AP.</p>
-                        <p>I enjoy understanding how software works under the hood, from training models and designing APIs to building applications people can use.</p>
-                      </div>
+                      <h2 className="intro-heading">Engineering from first principles.</h2>
+                      <p className="body-text intro-copy">I’m a CSE (AI/ML) student at SRM University AP, graduating in 2027. I like understanding a system deeply enough to build it myself, from model training and APIs to the interfaces people actually use.</p>
                     </div>
                     <div>
-                      <h3 className="intro-heading">What I build</h3>
-                      <div className="body-text intro-copy">
-                        <p>My projects include a 476M-parameter language model, a four-language translation system, an offline payment prototype, and real-time communication and air traffic simulation tools.</p>
-                        <p>I focus on software engineering and applied AI, combining hands-on research with practical, working systems.</p>
-                      </div>
+                      <h2 className="intro-heading">Designed for the real world.</h2>
+                      <p className="body-text intro-copy">My work spans a 476M-parameter language model, multilingual translation, offline payments, and real-time voice and air traffic systems. I focus on reliability, clear architecture, and making ideas usable.</p>
                     </div>
                   </motion.div>
                 </div>
@@ -356,7 +321,7 @@ export default function Home() {
 
           {/* SECTION 1: PROJECTS */}
           {currentSection === 1 && (
-            <motion.div key="sec1" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
+            <motion.div key="sec1" variants={slideVariants} initial="initial" animate="enter" className="slide-content slide-content-archives">
               <div className="section-number">02</div>
               <section className="section">
                 <ProjectArchives />
@@ -366,7 +331,7 @@ export default function Home() {
 
           {/* SECTION 2: ARCHITECTURE */}
           {currentSection === 2 && (
-            <motion.div key="sec2" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
+            <motion.div key="sec2" variants={slideVariants} initial="initial" animate="enter" className="slide-content">
               <div className="section-number">03</div>
               <section className="section">
                  <div className="container project-scroll-area architecture-container" style={{ maxWidth: '1000px', paddingBottom: 'var(--space-2)' }}>
@@ -418,7 +383,7 @@ export default function Home() {
 
           {/* SECTION 3: EXPERIENCE & EDU */}
           {currentSection === 3 && (
-            <motion.div key="sec3" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-timeline">
+            <motion.div key="sec3" variants={slideVariants} initial="initial" animate="enter" className="slide-content slide-content-timeline">
               <div className="section-number">04</div>
               <section className="section timeline-section">
                 <div className="container timeline-container">
@@ -429,9 +394,9 @@ export default function Home() {
                     <motion.article variants={cardVariants} className="timeline-card">
                       <p className="label label-muted">Experience</p>
                       <h3>EduBot Technologies</h3>
-                      <p className="timeline-role">GenAI &amp; Prompt Engineering Intern</p>
-                      <p className="timeline-meta">2025</p>
-                      <p className="body-text">Built AutoPrompt Builder using Python and Cohere APIs. Reduced prompt iteration cycles by half through multi-step prompt chaining and automated evaluation.</p>
+                      <p className="timeline-role">Software Engineering Intern</p>
+                      <p className="timeline-meta">Jun–Jul 2025 · Vijayawada</p>
+                      <p className="body-text">Built a Python/FastAPI microservice with Firebase integration and workflow automation; helped reduce iteration cycles by 2× and manual QA effort by 40%, as described in my résumé.</p>
                     </motion.article>
                     <motion.article variants={cardVariants} className="timeline-card">
                       <p className="label label-muted">Academics</p>
@@ -466,14 +431,13 @@ export default function Home() {
 
           {/* SECTION 4: CONTACT */}
           {currentSection === 4 && (
-            <motion.div key="sec4" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-contact">
+            <motion.div key="sec4" variants={slideVariants} initial="initial" animate="enter" className="slide-content slide-content-contact">
               <div className="section-number">05</div>
               <section className="section contact-section">
                  <div className="container contact-container">
-                   <motion.div variants={childVariants} style={{ textAlign: 'center', marginBottom: 'var(--space-4)' }}>
+                   <motion.div variants={childVariants} className="contact-heading">
                       <h2 className="title section-title" style={{ marginBottom: 0 }}>LET&apos;S TALK</h2>
-                     <p className="label label-muted">BUILDING SOMETHING AMBITIOUS?</p>
-                     <p className="body-text" style={{ marginTop: 'var(--space-1)' }}>Open to software engineering, AI/ML roles, and research collaborations. Get in touch.</p>
+                     <p className="body-text">Open to software engineering, AI/ML roles, and research collaborations.</p>
                    </motion.div>
 
                    <motion.div variants={childVariants} className="grid-2 contact-grid">
@@ -512,8 +476,7 @@ export default function Home() {
                        <div className="award-card-container" style={{ marginBottom: 0 }}>
                           <div className="award-card-offset" style={{ top: '8px', left: '8px' }}></div>
                           <CornerTicks />
-                          <div className="award-card" style={{ padding: 'var(--space-4)' }}>
-                            <Sheen />
+                          <div className="award-card contact-form-card">
                             <ContactForm />
                           </div>
                        </div>
@@ -524,7 +487,6 @@ export default function Home() {
             </motion.div>
           )}
 
-        </AnimatePresence>
       </div>
 
       {/* Footer */}
