@@ -296,12 +296,21 @@ export default function Home() {
               <section className="section hero-section">
                 <div className="container hero-container">
                   <motion.div variants={childVariants} className="hero-introduction">
-                    <p className="hero-eyebrow">Harsh Kumar · Software Engineer &amp; AI/ML Developer</p>
-                    <h1 className="title hero-headline">Building beyond the demo.</h1>
-                    <p className="hero-lede">I turn complex ideas into working software, from custom AI models to resilient backend systems and real-time applications.</p>
+                    <div className="hero-brackets">
+                      <h1 aria-label="Harsh Kumar — Digital Architect" className="title" style={{ marginBottom: 0, padding: '0 10px' }}>Digital Architect</h1>
+                    </div>
+                    <p className="subtitle" style={{ marginBottom: 'var(--space-1)' }}>
+                      Harsh Kumar · Software Engineer &amp; AI/ML Developer
+                    </p>
                     <div className="hero-actions">
-                      <button type="button" className="submit-btn" onClick={() => goTo(1)}>EXPLORE PROJECTS <FaArrowRight size={13} /></button>
+                      <button type="button" className="submit-btn" onClick={() => goTo(1)}>VIEW PROJECTS <FaArrowRight size={13} /></button>
                       <Link className="resume-nav-link label" href="/resume">VIEW RÉSUMÉ</Link>
+                      <span className="hero-availability">B.Tech CSE (AI/ML) · 2027</span>
+                    </div>
+                    <div className="kbd-hint" aria-hidden="true">
+                      <span className="kbd-desktop"><kbd>←</kbd> <kbd>→</kbd> navigate</span>
+                      <span className="kbd-desktop"><kbd>1–5</kbd> jump</span>
+                      <span>swipe ← →</span>
                     </div>
                   </motion.div>
                   <motion.div variants={childVariants} className="grid-2 hero-notes">
