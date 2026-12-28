@@ -210,7 +210,7 @@ a {
 
 .progress-bar {
   display: flex;
-  gap: 3px;
+  gap: 5px;
   padding: 0 var(--space-3);
   flex-shrink: 0;
   margin-top: clamp(-16px, -1.5vw, -8px);
@@ -220,27 +220,38 @@ a {
 
 .progress-segment {
   flex: 1;
-  height: 3px;
-  background-color: rgba(0,0,0,0.06);
+  height: 24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
   cursor: pointer;
   position: relative;
-  overflow: hidden;
-  transition: background-color 0.3s ease;
 }
 
-.progress-segment:hover {
-  background-color: rgba(0,0,0,0.12);
-}
-
-.progress-segment-fill {
+.progress-segment::before {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  background-color: var(--text-main);
-  transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  inset: 11px 0;
+  border-radius: 2px;
+  background: rgba(26, 26, 26, 0.13);
+  transition: background-color 180ms ease;
+}
+
+.progress-segment[data-complete="true"]::before {
+  background: rgba(26, 26, 26, 0.34);
+}
+
+.progress-segment[aria-current="step"]::before {
+  background: var(--text-main);
+}
+
+.progress-segment:hover::before {
+  background: rgba(26, 26, 26, 0.7);
+}
+
+.progress-segment:focus-visible {
+  outline: 1px solid var(--text-main);
+  outline-offset: 1px;
 }
 
 /* ========================================
@@ -454,7 +465,7 @@ a {
 
 @media (min-width: 600px) {
   .slide-content-hero {
-    overflow-y: hidden !important;
+    overflow-y: auto;
   }
 }
 
@@ -1767,24 +1778,25 @@ a {
 }
 
 .cs-title {
-  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  font-size: clamp(1.85rem, 4vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.035em;
-  line-height: 1.08;
+  line-height: 1.15;
   color: var(--ink);
   margin-bottom: 10px;
 }
 
 .cs-tagline {
-  font-size: clamp(0.78rem, 1.5vw, 0.92rem);
-  color: var(--text-muted);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-main);
   margin-bottom: 14px;
   line-height: 1.5;
 }
 
 .cs-summary {
-  font-size: clamp(0.88rem, 1.6vw, 1rem);
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.75;
   margin-bottom: 20px;
   max-width: 620px;
 }
@@ -2098,8 +2110,8 @@ a {
 }
 
 .cs-pillar-detail {
-  font-size: 0.85rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 .cs-file-pills {
@@ -2360,12 +2372,6 @@ a {
   z-index: 10;
   position: relative;
 }
-.progress-segment {
-  border: 0;
-  padding: 0;
-  height: 8px;
-  border-radius: 1px;
-}
 .resume-nav-link {
   display: inline-flex;
   align-items: center;
@@ -2453,3 +2459,154 @@ a {
   .resume-sheet p, .resume-item { font-size: 11px; }
   .resume-sheet a { text-decoration: none; }
 }
+
+/* A quieter, editorial presentation for the introduction and timeline. */
+.intro-heading {
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.intro-copy {
+  display: grid;
+  gap: 12px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.timeline-section {
+  padding: 24px 0 42px;
+}
+
+.timeline-container {
+  max-width: 1120px;
+}
+
+.timeline-heading {
+  text-align: center;
+  margin-bottom: clamp(20px, 4vw, 36px);
+}
+
+.timeline-heading .section-title {
+  font-size: clamp(1.65rem, 3.5vw, 2.6rem);
+  margin-bottom: 0;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.timeline-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid rgba(26,26,26,.17);
+  border-radius: 3px;
+  padding: clamp(18px, 2.3vw, 28px);
+  box-shadow: 0 3px 12px rgba(26,26,26,.035);
+}
+
+.timeline-card h3 {
+  font-size: 1.24rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.timeline-card h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(26,26,26,.3);
+  text-underline-offset: 4px;
+}
+
+.timeline-card h3 a:hover {
+  text-decoration-color: currentColor;
+}
+
+.timeline-role {
+  font-size: .97rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.timeline-meta {
+  font-size: .83rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(26,26,26,.12);
+}
+
+.timeline-card .body-text {
+  font-size: .95rem;
+  line-height: 1.7;
+}
+
+.timeline-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.timeline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+.timeline-links a {
+  color: var(--text-main);
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(26,26,26,.22);
+  padding: 8px 10px;
+  border-radius: 2px;
+}
+
+.timeline-links a:hover {
+  background: var(--text-main);
+  color: var(--bg-color);
+}
+
+.timeline-credentials {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.timeline-credentials li {
+  border-top: 1px solid rgba(26,26,26,.12);
+  padding: 9px 0;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.timeline-credentials li span {
+  display: block;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+@media (max-width: 900px) {
+  .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .timeline-grid { grid-template-columns: minmax(0, 1fr); }
+  .timeline-section { padding: 32px 0; }
+  .progress-bar { gap: 4px; }
+}
+
+.slide-content-timeline { justify-content: flex-start; }
+.slide-content-timeline > .timeline-section { flex-shrink: 0; }

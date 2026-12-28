@@ -1,20 +1,17 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence, MotionConfig, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig, type Variants } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import ContactForm from './components/ContactForm';
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight, FaInstagram, FaXTwitter, FaLocationDot, FaGlobe, FaChevronLeft, FaChevronRight, FaChevronUp, FaChevronDown } from 'react-icons/fa6';
-import IndiaMapComponent from '../components/IndiaMapComponent';
-import ScrambleText from './components/ScrambleText';
 import BootSequence from './components/BootSequence';
 import HudFrame from './components/HudFrame';
-import Ticker from './components/Ticker';
 import ProjectArchives from './components/ProjectArchives';
 
 /* ========================================
-   Section & Ticker Metadata
+   Section Metadata
    ======================================== */
 const SECTION_META = [
   { id: 'origin', label: 'Origin' },
@@ -24,38 +21,28 @@ const SECTION_META = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const TICKER_ITEMS = [
-  'Open to AI/ML & Systems Roles',
-  '476M & 114M Custom LLMs',
-  'Multilingual Seq2Seq NMT',
-  'Zero-Trust Offline Payments',
-  'Real-Time WebRTC & Canvas',
-  'PyTorch · FastAPI · Next.js',
-  'Remote Friendly — Worldwide',
-];
-
 /* ========================================
    Staggered Animation Variants
    ======================================== */
 const slideVariants: Variants = {
-  initial: (dir: number = 1) => ({ opacity: 0, x: dir >= 0 ? 80 : -80 }),
+  initial: (dir: number = 1) => ({ opacity: 0, x: dir >= 0 ? 14 : -14 }),
   enter: {
     opacity: 1, x: 0,
-    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.08, delayChildren: 0.08 }
+    transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.035 }
   },
   exit: (dir: number = 1) => ({
-    opacity: 0, x: dir >= 0 ? -80 : 80,
-    transition: { duration: 0.28, ease: "easeIn" }
+    opacity: 0, x: dir >= 0 ? -14 : 14,
+    transition: { duration: 0.18, ease: "easeIn" }
   })
 };
 
 const childVariants: Variants = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 8 },
   enter: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
 const cardVariants: Variants = {
-  initial: { opacity: 0, y: 30, scale: 0.97 },
+  initial: { opacity: 0, y: 10, scale: 0.99 },
   enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
@@ -105,15 +92,11 @@ function ProgressIndicator({ current, total, onNavigate }: { current: number; to
           key={i}
           className="progress-segment"
           onClick={() => onNavigate(i)}
+          data-complete={i < current}
           aria-current={i === current ? 'step' : undefined}
           aria-label={SECTION_META[i].label}
           title={SECTION_META[i].label}
-        >
-          <div
-            className="progress-segment-fill"
-            style={{ transform: i <= current ? 'scaleX(1)' : 'scaleX(0)' }}
-          />
-        </button>
+        />
       ))}
     </div>
   );
@@ -124,10 +107,8 @@ function ProgressIndicator({ current, total, onNavigate }: { current: number; to
    ======================================== */
 export default function Home() {
   const [currentSection, setCurrentSection] = useState(0);
-  const reduceMotion = useReducedMotion();
   const [direction, setDirection] = useState(1);
   const [booted, setBooted] = useState(true);
-  const [wipeKey, setWipeKey] = useState(0);
   const totalSections = SECTION_META.length;
 
   // Read browser-only state after hydration. The timer is cancellable on unmount.
@@ -148,13 +129,12 @@ export default function Home() {
     const next = Math.min(Math.max(i, 0), totalSections - 1);
     if (next === currentSection) return;
     setDirection(next > currentSection ? 1 : -1);
-    if (!reduceMotion) setWipeKey((k) => k + 1);
     setCurrentSection(next);
     const url = new URL(window.location.href);
     if (next === 0) url.searchParams.delete('section');
     else url.searchParams.set('section', String(next));
     window.history.replaceState(null, '', url);
-  }, [currentSection, reduceMotion, totalSections]);
+  }, [currentSection, totalSections]);
 
   const nextSection = useCallback(() => goTo((currentSection + 1) % totalSections), [goTo, currentSection, totalSections]);
   const prevSection = useCallback(() => goTo((currentSection - 1 + totalSections) % totalSections), [goTo, currentSection, totalSections]);
@@ -263,18 +243,6 @@ export default function Home() {
       {/* Futuristic HUD chrome */}
       <HudFrame />
 
-      {/* Section transition scan wipe */}
-      {wipeKey > 0 && (
-        <motion.div
-          key={wipeKey}
-          className="scan-wipe"
-          initial={{ top: '-2%' }}
-          animate={{ top: '102%' }}
-          transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }}
-          onAnimationComplete={() => setWipeKey(0)}
-        />
-      )}
-
       {/* Floating Edge Navigation (mobile / touch) */}
       <motion.button
         className="nav-btn nav-btn-prev"
@@ -307,7 +275,7 @@ export default function Home() {
             className={`nav-pod-item ${i === currentSection ? 'active' : ''}`}
             onClick={() => goTo(i)}
             aria-label={`Go to ${s.label}`}
-            aria-current={i === currentSection}
+          aria-current={i === currentSection}
           >
             <span className="nav-pod-label">{s.label}</span>
             <span className="nav-pod-num">{String(i + 1).padStart(2, '0')}</span>
@@ -359,8 +327,8 @@ export default function Home() {
                 <div className="container">
                   <motion.div variants={childVariants} style={{ display: 'inline-block' }}>
                     <div className="hero-brackets">
-                      <h1 aria-label="Harsh Kumar — Digital Architect" className="title glitch-title" data-text="Digital Architect" style={{ marginBottom: 0, padding: '0 10px' }}>
-                        <span aria-hidden="true"><ScrambleText text="Digital Architect" duration={1100} delay={300} /></span>
+                      <h1 aria-label="Harsh Kumar — Digital Architect" className="title" style={{ marginBottom: 0, padding: '0 10px' }}>
+                        Digital Architect
                       </h1>
                     </div>
                   </motion.div>
@@ -384,21 +352,17 @@ export default function Home() {
 
                   <motion.div variants={childVariants} className="grid-2" style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: 'var(--space-3) 0', marginTop: 'var(--space-2)', textAlign: 'left', gap: 'var(--space-4)' }}>
                     <div>
-                      <span className="label label-muted">01 — ORIGIN</span>
-                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>Where it started</h3>
-                      <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        <p>Curiosity has always been a little dangerous for me. I see an app work and immediately want to know <em>how</em>, usually by pulling it apart until it breaks and rebuilding it my own way.</p>
-                        <p>I enjoy building the systems behind the API. That&apos;s where things get messy, stubborn, and genuinely interesting.</p>
-                        <p>Somewhere along the way, that habit turned into building software from the ground up instead of settling for shortcuts.</p>
+                      <h3 className="intro-heading">About me</h3>
+                      <div className="body-text intro-copy">
+                        <p>I’m Harsh Kumar, a Computer Science and Engineering student specializing in AI and machine learning at SRM University AP.</p>
+                        <p>I enjoy understanding how software works under the hood, from training models and designing APIs to building applications people can use.</p>
                       </div>
                     </div>
                     <div>
-                      <span className="label label-muted">02 — THE WORK</span>
-                      <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.25rem)', fontWeight: 800, marginTop: 'var(--space-1)', marginBottom: 'var(--space-1)' }}>What keeps me up</h3>
-                      <div className="body-text" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        <p>I like problems that don&apos;t have a tutorial waiting for you.</p>
-                        <p>Lately that has meant training my own AI models from scratch: a 476M-parameter assistant, a translator for English, Hindi, Tamil, and Telugu, an offline-first payment prototype with deferred cloud settlement, a live air traffic radar, and video calls that go straight peer-to-peer.</p>
-                        <p>Different worlds, same itch. Figure out the hard part, build it cleanly, and ship it so people can actually try it.</p>
+                      <h3 className="intro-heading">What I build</h3>
+                      <div className="body-text intro-copy">
+                        <p>My projects include a 476M-parameter language model, a four-language translation system, an offline payment prototype, and real-time communication and air traffic simulation tools.</p>
+                        <p>I focus on software engineering and applied AI, combining hands-on research with practical, working systems.</p>
                       </div>
                     </div>
                   </motion.div>
@@ -450,8 +414,6 @@ export default function Home() {
                                 {stack.items.map((item, i) => (
                                   <motion.span
                                     key={i}
-                                    animate={{ y: [0, -4, 0] }}
-                                    transition={{ duration: 2.5 + (i % 3), repeat: Infinity, ease: 'easeInOut', delay: i * 0.1 }}
                                     whileHover={{ scale: 1.1, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
                                     className="label label-muted"
                                     style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 8px', fontSize: '0.8rem', cursor: 'none', transition: 'background-color 0.2s, color 0.2s' }}
@@ -473,65 +435,44 @@ export default function Home() {
 
           {/* SECTION 3: EXPERIENCE & EDU */}
           {currentSection === 3 && (
-            <motion.div key="sec3" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
+            <motion.div key="sec3" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content slide-content-timeline">
               <div className="section-number">04</div>
-              <section className="section" style={{ paddingTop: 0 }}>
-                 <div className="container">
-                   <div className="grid-3" style={{ alignItems: 'stretch' }}>
-                     <motion.div variants={cardVariants}>
-                       <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>EXPERIENCE</p>
-                       <div className="award-card-container">
-                          <div className="award-card-offset"></div>
-                          <CornerTicks />
-                          <motion.div className="award-card" whileHover={{ x: 4, y: 4 }}>
-                            <Sheen />
-                            <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>EduBot Technologies</h3>
-                            <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>
-                              <span className="card-index">T.01</span> — GenAI &amp; Prompt Engineering Intern · 2025
-                            </p>
-                            <p className="body-text" style={{ fontSize: '0.85rem' }}>Built the AutoPrompt Builder using Python and Cohere APIs. Cut prompt iteration cycles by 2× through multi-step chaining and automated evaluation metrics.</p>
-                          </motion.div>
-                       </div>
-                     </motion.div>
-                     <motion.div variants={cardVariants}>
-                       <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>ACADEMICS</p>
-                       <div className="award-card-container">
-                          <div className="award-card-offset"></div>
-                          <CornerTicks />
-                          <motion.div className="award-card" whileHover={{ x: 4, y: 4 }}>
-                            <Sheen />
-                            <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>SRM University AP</h3>
-                            <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>
-                              <span className="card-index">T.02</span> — B.Tech, CSE (AI/ML) · 2023–2027
-                            </p>
-                            <a href="https://www.google.com/maps/place/SRM+University,+AP" target="_blank" style={{ display: 'block', position: 'relative', width: '100%', height: '160px', marginTop: 'var(--space-2)', cursor: 'none', backgroundColor: 'transparent' }}>
-                              <IndiaMapComponent />
-                            </a>
-                          </motion.div>
-                       </div>
-                     </motion.div>
-                     <motion.div variants={cardVariants}>
-                       <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>CERTIFICATIONS</p>
-                       <div className="award-card-container">
-                          <div className="award-card-offset"></div>
-                          <CornerTicks />
-                          <motion.div className="award-card" whileHover={{ x: 4, y: 4 }}>
-                            <Sheen />
-                            <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Verified Credentials</h3>
-                            <p className="label label-muted" style={{ marginBottom: 'var(--space-2)' }}>
-                              <span className="card-index">T.03</span> — Cloud, Systems &amp; AI
-                            </p>
-                            <ul className="body-text" style={{ fontSize: '0.85rem', paddingLeft: 'var(--space-2)' }}>
-                              <li style={{ marginBottom: '8px' }}><strong>AWS</strong> Certified Cloud Practitioner</li>
-                              <li style={{ marginBottom: '8px' }}><strong>Oracle</strong> Java SE 17 Developer</li>
-                              <li style={{ marginBottom: '8px' }}><strong>Oracle</strong> OCI Generative AI Professional</li>
-                              <li><strong>Coursera</strong> Linux Bash Shell Scripting</li>
-                            </ul>
-                          </motion.div>
-                       </div>
-                     </motion.div>
-                   </div>
-                 </div>
+              <section className="section timeline-section">
+                <div className="container timeline-container">
+                  <motion.div variants={childVariants} className="timeline-heading">
+                    <h2 className="title section-title">Experience &amp; Education</h2>
+                  </motion.div>
+                  <div className="timeline-grid">
+                    <motion.article variants={cardVariants} className="timeline-card">
+                      <p className="label label-muted">Experience</p>
+                      <h3>EduBot Technologies</h3>
+                      <p className="timeline-role">GenAI &amp; Prompt Engineering Intern</p>
+                      <p className="timeline-meta">2025</p>
+                      <p className="body-text">Built AutoPrompt Builder using Python and Cohere APIs. Reduced prompt iteration cycles by half through multi-step prompt chaining and automated evaluation.</p>
+                    </motion.article>
+                    <motion.article variants={cardVariants} className="timeline-card">
+                      <p className="label label-muted">Academics</p>
+                      <h3><a href="https://www.srmap.edu.in/" target="_blank" rel="noopener noreferrer">SRM University AP <span aria-hidden="true">↗</span></a></h3>
+                      <p className="timeline-role">B.Tech, Computer Science &amp; Engineering (AI/ML)</p>
+                      <p className="timeline-meta">2023–2027</p>
+                      <p className="body-text timeline-location"><FaLocationDot aria-hidden="true" /> Andhra Pradesh, India</p>
+                      <div className="timeline-links">
+                        <a href="https://www.srmap.edu.in/" target="_blank" rel="noopener noreferrer">Visit university <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.google.com/maps/place/SRM+University,+AP" target="_blank" rel="noopener noreferrer">Campus map <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </motion.article>
+                    <motion.article variants={cardVariants} className="timeline-card">
+                      <p className="label label-muted">Certifications</p>
+                      <h3>Professional credentials</h3>
+                      <ul className="timeline-credentials">
+                        <li><span>AWS</span>Certified Cloud Practitioner</li>
+                        <li><span>Oracle</span>Java SE 17 Developer</li>
+                        <li><span>Oracle</span>OCI Generative AI Professional</li>
+                        <li><span>Coursera</span>Linux Bash Shell Scripting</li>
+                      </ul>
+                    </motion.article>
+                  </div>
+                </div>
               </section>
             </motion.div>
           )}
@@ -543,7 +484,7 @@ export default function Home() {
               <section className="section contact-section">
                  <div className="container contact-container">
                    <motion.div variants={childVariants} style={{ textAlign: 'center', marginBottom: 'var(--space-4)' }}>
-                      <h2 className="title section-title glitch-title" data-text="LET'S TALK" style={{ marginBottom: 0 }}>LET&apos;S TALK</h2>
+                      <h2 className="title section-title" style={{ marginBottom: 0 }}>LET&apos;S TALK</h2>
                      <p className="label label-muted">BUILDING SOMETHING AMBITIOUS?</p>
                      <p className="body-text" style={{ marginTop: 'var(--space-1)' }}>Open to software engineering, AI/ML roles, and research collaborations. Get in touch.</p>
                    </motion.div>
@@ -598,9 +539,6 @@ export default function Home() {
 
         </AnimatePresence>
       </div>
-
-      {/* Ticker Strip (desktop) */}
-      <Ticker items={TICKER_ITEMS} />
 
       {/* Footer */}
       <footer className="footer-layout">
