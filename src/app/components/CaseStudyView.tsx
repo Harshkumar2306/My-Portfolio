@@ -107,7 +107,7 @@ export default function CaseStudyView({
             </div>
 
             <h1 className="cs-title">{project.fullTitle}</h1>
-            <p className="cs-tagline mono">{project.tagline}</p>
+            <p className="cs-tagline">{project.tagline}</p>
             <p className="body-text cs-summary">{project.summary}</p>
 
             {/* Primary Links */}
@@ -159,11 +159,11 @@ export default function CaseStudyView({
 
         {/* Quick Jump Nav */}
         <nav className="cs-jump-nav mono" aria-label="Case study sections">
-          <a href="#metrics">01 OVERVIEW</a>
-          <a href="#architecture">02 HOW IT WORKS</a>
-          <a href="#pillars">03 KEY HIGHLIGHTS</a>
-          {project.codeSnippet && <a href="#code">04 CODE EXAMPLE</a>}
-          <a href="#files">05 TECH &amp; FILES</a>
+          <a href="#metrics">Overview</a>
+          <a href="#architecture">How it works</a>
+          <a href="#pillars">Key highlights</a>
+          {project.codeSnippet && <a href="#code">Code example</a>}
+          <a href="#files">Tech &amp; files</a>
         </nav>
 
         {/* Metrics Telemetry Strip */}

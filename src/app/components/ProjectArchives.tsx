@@ -120,7 +120,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
             </div>
           </div>
 
-          <p className="body-text" style={{ marginBottom: 'var(--space-3)', fontSize: '0.85rem' }}>
+          <p className="body-text" style={{ marginBottom: 'var(--space-3)', fontSize: '0.95rem', lineHeight: 1.65 }}>
             {proj.shortDesc}
           </p>
 
@@ -145,7 +145,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
             <motion.div whileHover={{ x: 6 }}>
               <Link
                 href={`/projects/${proj.id}?from=1`}
-                aria-label={`Deep dive into ${proj.title}`}
+                aria-label={`Read case study for ${proj.title}`}
                 className="submit-btn"
                 style={{
                   textDecoration: 'none',
@@ -155,7 +155,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
                   whiteSpace: 'nowrap',
                 }}
               >
-                DEEP DIVE <FaArrowRight size={14} />
+                CASE STUDY <FaArrowRight size={14} />
               </Link>
             </motion.div>
           </div>
@@ -176,10 +176,10 @@ export default function ProjectArchives() {
   return (
     <div className="container project-scroll-area" style={{ paddingBottom: 'var(--space-8)' }}>
       <motion.div variants={childVariants} style={{ textAlign: 'center', marginTop: 'var(--space-2)', marginBottom: 'var(--space-4)' }}>
-        <h2 className="title section-title glitch-title" data-text="PROJECT ARCHIVES" style={{ marginBottom: 0 }}>
+        <h2 className="title section-title" style={{ marginBottom: 0 }}>
           PROJECT ARCHIVES
         </h2>
-        <p className="label label-muted">DEEP DIVE ENGINEERING CASE STUDIES</p>
+        <p className="label label-muted">Engineering case studies</p>
       </motion.div>
 
       <div className="archive-tools">
