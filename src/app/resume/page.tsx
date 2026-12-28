@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PrintButton from './PrintButton';
 import { PROJECTS } from '@/data/projects';
+import { CERTIFICATES } from '@/data/certificates';
 
 export const metadata: Metadata = {
   title: 'Résumé',
@@ -34,7 +35,7 @@ export default function ResumePage() {
         })}
       </section>
       <section><h2>Technical skills</h2><p>Python, TypeScript, JavaScript, C++, Java, SQL, Dart · PyTorch, scikit-learn, FastAPI, Node.js, React, Next.js, Flutter · MongoDB, WebRTC, Socket.io, Docker, AWS, Git</p></section>
-      <section><h2>Certifications</h2><p>AWS Certified Cloud Practitioner · Oracle Java SE 17 Developer · Oracle OCI Generative AI Professional · Coursera Linux Bash Shell Scripting</p></section>
+      <section><h2>Certifications</h2><p>{CERTIFICATES.map((c, i) => <span key={c.href}>{i > 0 && ' · '}<a href={c.href} target="_blank" rel="noopener noreferrer">{c.issuer} {c.title}</a></span>)}</p></section>
     </article>
   </main>;
 }
