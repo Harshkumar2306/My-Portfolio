@@ -41,7 +41,7 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
   const rotateY = useTransform(x, [-0.5, 0.5], [-4, 4]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width - 0.5);
     y.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -134,7 +134,6 @@ function ArchiveCard({ proj }: { proj: ProjectData }) {
                   style={{
                     border: '1px solid rgba(0,0,0,0.1)',
                     padding: '4px 10px',
-                    cursor: 'none',
                     transition: 'background-color 0.2s, color 0.2s',
                   }}
                 >
@@ -174,7 +173,7 @@ export default function ProjectArchives() {
     (!search || [project.title, project.shortDesc, project.category, ...project.fullStack].join(' ').toLowerCase().includes(search))
   );
   return (
-    <div className="container project-scroll-area" style={{ paddingBottom: 'var(--space-8)' }}>
+    <div className="container project-scroll-area" style={{ paddingBottom: 'var(--space-2)' }}>
       <motion.div variants={childVariants} style={{ textAlign: 'center', marginTop: 'var(--space-2)', marginBottom: 'var(--space-4)' }}>
         <h2 className="title section-title" style={{ marginBottom: 0 }}>
           PROJECT ARCHIVES

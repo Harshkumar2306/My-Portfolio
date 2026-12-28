@@ -30,10 +30,6 @@
   padding: 0;
 }
 
-/* Hide default cursor on desktop only — mobile override below */
-@media (hover: hover) and (pointer: fine) {
-  * { cursor: none !important; }
-}
 
 html {
   /* Fix 100vh on mobile: use dvh where supported */
@@ -2610,3 +2606,153 @@ a {
 
 .slide-content-timeline { justify-content: flex-start; }
 .slide-content-timeline > .timeline-section { flex-shrink: 0; }
+
+/* Responsive viewport contract: one vertical scroll surface per route.
+   Short slides center naturally; long slides start at the top and remain reachable. */
+html, body { height: auto; min-height: 100%; }
+body { overflow: visible; }
+.portfolio-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.portfolio-content { flex: 1 1 0; min-height: 0; min-width: 0; position: relative; }
+.slide-content, .slide-content-hero, .slide-content-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 8px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26,26,26,.24) transparent;
+}
+.slide-content > .section {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: 100%;
+  margin: auto 0;
+}
+.project-scroll-area { max-height: none; overflow: visible; padding-right: var(--space-4); }
+.contact-container, .architecture-container { margin-top: 0; }
+.grid-2, .grid-3, .timeline-grid, .cs-hero, .cs-arch-grid, .cs-pillars-grid, .cs-two-col { min-width: 0; }
+.grid-2 > *, .grid-3 > *, .timeline-grid > *, .cs-hero > *, .cs-arch-grid > *, .cs-pillars-grid > *, .cs-two-col > *, .cs-pager > * { min-width: 0; }
+.award-card, .project-card-header > *, .project-card-footer > *, .cs-hero-copy, .cs-file-list li { min-width: 0; overflow-wrap: anywhere; }
+.timeline-credentials li { padding: 0; }
+.certificate-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px;
+  color: var(--text-main);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.certificate-link svg { flex-shrink: 0; }
+.certificate-link:hover { background: rgba(26,26,26,.05); text-decoration: underline; text-underline-offset: 3px; }
+.certificate-link:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #6852a8; outline-offset: 3px;
+}
+.compact-section-nav { display: none; }
+.navbar { gap: 8px; }
+.nav-actions { min-width: 0; gap: 6px; }
+.logo-home { min-width: 0; }
+.logo-home img { flex-shrink: 0; }
+.logo-text { white-space: normal; overflow-wrap: anywhere; }
+.footer-layout { gap: 10px; }
+.footer-center { position: static; transform: none; flex: 1; min-width: 0; }
+.footer-center a { white-space: nowrap; }
+.footer-clock { flex: 1; }
+.footer-layout > .label.mono { flex: 1; text-align: right; }
+.cs-page, .resume-page { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+.cs-page { position: relative; padding-bottom: var(--space-4); }
+.cs-topbar-inner { flex-wrap: wrap; padding-block: 8px; }
+.cs-topbar-actions { flex-wrap: wrap; }
+.cs-page [id] { scroll-margin-top: 88px; }
+.cs-metrics-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.cs-title, .cs-summary, .cs-tagline, .cs-pillar-detail, .cs-metric-note, .cs-file-pill, .cs-pager-card { overflow-wrap: anywhere; }
+.cs-visual-footer, .cs-bar-meta, .blueprint-frame-bar, .cs-code-bar { flex-wrap: wrap; }
+.cs-bar-val { white-space: normal; overflow-wrap: anywhere; text-align: right; }
+.blueprint-frame-bar > span { min-width: 0; overflow-wrap: anywhere; }
+.blueprint-modal-inner { width: min(1150px, 94vw); max-height: 88dvh; }
+.blueprint-modal-canvas { min-height: 0; }
+.blueprint-modal-canvas .mermaid-svg-wrap { width: max-content; min-width: 100%; }
+.blueprint-modal-canvas .mermaid-svg-wrap svg { min-width: min(720px, 85vw); max-width: none; }
+.cs-code-pre { max-width: 100%; }
+.cs-file-pill { white-space: normal; }
+.resume-sheet { overflow-wrap: anywhere; }
+.resume-toolbar { flex-wrap: wrap; }
+@media (min-width: 1200px) and (min-height: 560px) {
+  .slide-content { padding-inline: 72px; }
+}
+@media (max-width: 1199px), (max-height: 559px) {
+  .nav-pod, .hud-rail { display: none; }
+  .compact-section-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    flex-shrink: 0; min-width: 128px; font-size: .75rem; font-weight: 600;
+  }
+  .compact-section-nav button {
+    display: grid; place-items: center; border: 1px solid rgba(26,26,26,.2);
+    background: var(--bg-card); color: var(--text-main); border-radius: 3px;
+    min-width: 36px; min-height: 36px;
+  }
+  .footer-clock { display: none; }
+  .footer-layout > .label.mono { display: none; }
+}
+@media (max-width: 599px) {
+  .portfolio-shell .navbar { padding: 8px 12px; }
+  .portfolio-shell .nav-actions .resume-nav-link { display: inline-flex; padding: 7px; font-size: .6rem; }
+  .portfolio-shell .nav-actions .submit-btn { padding: 9px; font-size: .6rem; gap: 4px !important; }
+  .logo-text { font-size: .78rem; }
+  .portfolio-shell .container { padding-inline: 16px; }
+  .portfolio-shell .section { padding-block: 20px; }
+  .portfolio-shell .slide-content { padding-block: 4px; }
+  .project-scroll-area { padding-bottom: 14px !important; }
+  .timeline-section { padding-block: 20px; }
+  .footer-layout { flex-wrap: nowrap; justify-content: space-between; padding: 4px 10px; gap: 6px; }
+  .footer-center { justify-content: flex-end; flex-wrap: nowrap; gap: 10px; }
+  .footer-center a { font-size: 0; gap: 0 !important; min-width: 30px; min-height: 36px; justify-content: center; }
+  .footer-center a svg { width: 17px; height: 17px; }
+  .compact-section-nav button { min-width: 40px; min-height: 40px; }
+  .archive-filters { justify-content: flex-start; }
+  .cs-topbar-inner, .cs-container { padding-inline: 14px; }
+  .cs-topbar-inner { gap: 6px; }
+  .cs-back-link { font-size: .65rem; letter-spacing: .03em; }
+  .cs-topbar-actions .archive-icon-btn { min-height: 32px; }
+  .cs-page [id] { scroll-margin-top: 105px; }
+  .hud-input { font-size: 16px; }
+  .resume-sheet { padding: 18px; box-shadow: 4px 4px 0 var(--bg-offset); }
+  .cs-code-pre { font-size: .75rem; padding: 12px; }
+}
+@media (max-width: 350px) {
+  .logo-home img { display: none; }
+  .portfolio-shell .navbar { padding-inline: 8px; }
+  .footer-center { gap: 4px; }
+  .compact-section-nav { min-width: 115px; }
+  .cs-topbar-actions { gap: 4px; }
+}
+@media (max-height: 520px) {
+  .portfolio-shell .navbar { padding-block: 5px; min-height: 40px; }
+  .progress-bar { margin-top: 0; }
+  .portfolio-shell .footer-layout { padding-block: 3px; }
+  .portfolio-shell .section { padding-block: 12px; }
+  .hero-actions, .kbd-hint { margin-block: 5px; }
+  .cs-topbar-inner { min-height: 38px; }
+}
+@media print {
+  html, body, .resume-page { height: auto; min-height: 0; overflow: visible; }
+  .resume-page { padding: 0; }
+}
+
+button:not(:disabled), a[href] { cursor: pointer; }
+.cs-code-filename { min-width: 0; overflow-wrap: anywhere; white-space: normal; }

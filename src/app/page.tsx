@@ -9,6 +9,7 @@ import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight, FaInstagram, FaXTwitter
 import BootSequence from './components/BootSequence';
 import HudFrame from './components/HudFrame';
 import ProjectArchives from './components/ProjectArchives';
+import { CERTIFICATES } from '@/data/certificates';
 
 /* ========================================
    Section Metadata
@@ -114,7 +115,9 @@ export default function Home() {
   // Read browser-only state after hydration. The timer is cancellable on unmount.
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (!sessionStorage.getItem('hk-booted') && !window.location.search && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setBooted(false);
+      try {
+        if (!sessionStorage.getItem('hk-booted') && !window.location.search && !window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse), (max-height: 600px)').matches) setBooted(false);
+      } catch { /* Storage is optional. */ }
       const section = new URLSearchParams(window.location.search).get('section');
       if (section !== null) {
         const n = Number(section);
@@ -143,7 +146,7 @@ export default function Home() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest('input, textarea, select, [contenteditable=true]') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !booted) {
+      if (target?.closest('input, textarea, select, button, a, [contenteditable=true], dialog') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !booted) {
         return;
       }
       if (e.key === 'ArrowRight') { e.preventDefault(); nextSection(); }
@@ -154,13 +157,14 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [nextSection, prevSection, goTo, booted]);
 
-  // Horizontal two-finger trackpad swipe navigation (strictly ignores vertical scroll)
+  // Keep the gesture lock across section changes to prevent momentum skipping pages.
+  const wheelLockedUntil = useRef(0);
   useEffect(() => {
-    let lockedUntil = 0;
     let accumX = 0;
     let resetTimer: ReturnType<typeof setTimeout> | null = null;
 
     const handleHorizontalWheel = (e: WheelEvent) => {
+      if (!booted || e.ctrlKey || (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable=true], dialog, pre"))) return;
       const absX = Math.abs(e.deltaX);
       const absY = Math.abs(e.deltaY);
 
@@ -171,7 +175,7 @@ export default function Home() {
       e.preventDefault();
 
       const now = Date.now();
-      if (now < lockedUntil) return;
+      if (now < wheelLockedUntil.current) return;
 
       accumX += e.deltaX;
       if (resetTimer) clearTimeout(resetTimer);
@@ -181,7 +185,7 @@ export default function Home() {
         if (accumX > 0) nextSection(); // swipe left -> next page
         else prevSection();            // swipe right -> previous page
         accumX = 0;
-        lockedUntil = now + 850;
+        wheelLockedUntil.current = now + 850;
       }
     };
 
@@ -190,14 +194,14 @@ export default function Home() {
       window.removeEventListener('wheel', handleHorizontalWheel);
       if (resetTimer) clearTimeout(resetTimer);
     };
-  }, [nextSection, prevSection]);
+  }, [nextSection, prevSection, booted]);
 
   // Touch swipe gesture support (phones & tablets)
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const target = e.target as HTMLElement | null;
-    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+    if (!booted || target?.closest('input, textarea, select, a, button, [contenteditable=true], dialog, pre')) {
       touchStart.current = null;
       return;
     }
@@ -209,11 +213,11 @@ export default function Home() {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStart.current || e.changedTouches.length === 0) return;
+    if (!touchStart.current || e.changedTouches.length !== 1 || e.touches.length > 0) { touchStart.current = null; return; }
     const dx = e.changedTouches[0].clientX - touchStart.current.x;
     const dy = e.changedTouches[0].clientY - touchStart.current.y;
     // Trigger on clearly horizontal swipes (left -> next, right -> prev)
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.75) {
       if (dx < 0) nextSection();
       else prevSection();
     }
@@ -227,7 +231,7 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
     <main
-      style={{ overflow: 'hidden', height: '100dvh', display: 'flex', flexDirection: 'column', position: 'relative', overscrollBehaviorX: 'none' }}
+      className="portfolio-shell"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchCancel}
@@ -235,34 +239,13 @@ export default function Home() {
       {/* Boot Sequence — once per session */}
       {!booted && (
         <BootSequence onDone={() => {
-          sessionStorage.setItem('hk-booted', '1');
+          try { sessionStorage.setItem('hk-booted', '1'); } catch { /* Storage is optional. */ }
           setBooted(true);
         }} />
       )}
 
       {/* Futuristic HUD chrome */}
       <HudFrame />
-
-      {/* Floating Edge Navigation (mobile / touch) */}
-      <motion.button
-        className="nav-btn nav-btn-prev"
-        whileHover={{ scale: 1.1, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
-        whileTap={{ scale: 0.9 }}
-        onClick={prevSection}
-        aria-label="Previous section"
-      >
-        <FaChevronLeft size={20} />
-      </motion.button>
-
-      <motion.button
-        className="nav-btn nav-btn-next"
-        whileHover={{ scale: 1.1, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
-        whileTap={{ scale: 0.9 }}
-        onClick={nextSection}
-        aria-label="Next section"
-      >
-        <FaChevronRight size={20} />
-      </motion.button>
 
       {/* Nav Pod — desktop section navigator */}
       <div className="nav-pod" role="navigation" aria-label="Section navigator">
@@ -311,7 +294,7 @@ export default function Home() {
       <ProgressIndicator current={currentSection} total={totalSections} onNavigate={goTo} />
 
       {/* Main Slider Content */}
-      <div style={{ flex: 1, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="portfolio-content">
         <AnimatePresence custom={direction} mode="wait">
 
           {/* SECTION 0: HERO & ABOUT */}
@@ -375,7 +358,7 @@ export default function Home() {
           {currentSection === 1 && (
             <motion.div key="sec1" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">02</div>
-              <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
+              <section className="section">
                 <ProjectArchives />
               </section>
             </motion.div>
@@ -385,8 +368,8 @@ export default function Home() {
           {currentSection === 2 && (
             <motion.div key="sec2" custom={direction} variants={slideVariants} initial="initial" animate="enter" exit="exit" className="slide-content">
               <div className="section-number">03</div>
-              <section className="section" style={{ paddingTop: 'clamp(50px, 8vh, 90px)' }}>
-                 <div className="container project-scroll-area architecture-container" style={{ maxWidth: '1000px', paddingBottom: 'var(--space-4)' }}>
+              <section className="section">
+                 <div className="container project-scroll-area architecture-container" style={{ maxWidth: '1000px', paddingBottom: 'var(--space-2)' }}>
                    <motion.div variants={childVariants}>
                      <p className="label label-muted" style={{ textAlign: 'center', marginBottom: 'var(--space-3)' }}>TECHNICAL ARCHITECTURE MAP</p>
                    </motion.div>
@@ -416,7 +399,7 @@ export default function Home() {
                                     key={i}
                                     whileHover={{ scale: 1.1, backgroundColor: '#1A1A1A', color: '#F5F3EC' }}
                                     className="label label-muted"
-                                    style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 8px', fontSize: '0.8rem', cursor: 'none', transition: 'background-color 0.2s, color 0.2s' }}
+                                    style={{ border: '1px solid rgba(0,0,0,0.1)', padding: '4px 8px', fontSize: '0.8rem', transition: 'background-color 0.2s, color 0.2s' }}
                                   >
                                     {item}
                                   </motion.span>
@@ -465,10 +448,14 @@ export default function Home() {
                       <p className="label label-muted">Certifications</p>
                       <h3>Professional credentials</h3>
                       <ul className="timeline-credentials">
-                        <li><span>AWS</span>Certified Cloud Practitioner</li>
-                        <li><span>Oracle</span>Java SE 17 Developer</li>
-                        <li><span>Oracle</span>OCI Generative AI Professional</li>
-                        <li><span>Coursera</span>Linux Bash Shell Scripting</li>
+                        {CERTIFICATES.map((certificate) => (
+                          <li key={certificate.href}>
+                            <a className="certificate-link" href={certificate.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${certificate.issuer} ${certificate.title} certificate (PDF, opens in a new tab)`}>
+                              <div><span>{certificate.issuer} · {certificate.date}</span>{certificate.title}</div>
+                              <FaArrowRight aria-hidden="true" size={13} />
+                            </a>
+                          </li>
+                        ))}
                       </ul>
                     </motion.article>
                   </div>
@@ -542,15 +529,20 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="footer-layout">
+        <nav className="compact-section-nav" aria-label="Previous and next section">
+          <button type="button" onClick={prevSection} aria-label="Previous section"><FaChevronLeft aria-hidden="true" /></button>
+          <span aria-live="polite">{SECTION_META[currentSection].label}</span>
+          <button type="button" onClick={nextSection} aria-label="Next section"><FaChevronRight aria-hidden="true" /></button>
+        </nav>
         <LiveClock />
         <div className="footer-center">
-           <a href="https://www.linkedin.com/in/harsh-kumar-17b839291" target="_blank" rel="noopener noreferrer" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+           <a aria-label="LinkedIn" href="https://www.linkedin.com/in/harsh-kumar-17b839291" target="_blank" rel="noopener noreferrer" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
              <FaLinkedin size={18} /> LINKEDIN
            </a>
-           <a href="https://github.com/Harshkumar2306" target="_blank" rel="noopener noreferrer" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+           <a aria-label="GitHub" href="https://github.com/Harshkumar2306" target="_blank" rel="noopener noreferrer" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
              <FaGithub size={18} /> GITHUB
            </a>
-           <a href="mailto:kumarharsh2306@gmail.com" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+           <a aria-label="Email Harsh Kumar" href="mailto:kumarharsh2306@gmail.com" className="label" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
              <FaEnvelope size={18} /> GMAIL
            </a>
         </div>

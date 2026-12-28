@@ -11,7 +11,7 @@ export default function CanvasInteractivity() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 768px)').matches;
 
     let animationFrameId: number;
     let particles: Particle[] = [];
@@ -73,8 +73,8 @@ export default function CanvasInteractivity() {
     }
 
     const init = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = Math.min(window.innerWidth, 1920);
+      canvas.height = Math.min(window.innerHeight, 1080);
 
       // Optimized: fewer particles, still looks great
       const area = canvas.width * canvas.height;
@@ -116,7 +116,7 @@ export default function CanvasInteractivity() {
     const animate = () => {
       if (!running) return;
       time++;
-      renderFrame();
+      if (time % 2 === 0) renderFrame();
       animationFrameId = requestAnimationFrame(animate);
     };
 
@@ -165,6 +165,7 @@ export default function CanvasInteractivity() {
 
   return (
     <canvas
+      aria-hidden="true"
       ref={canvasRef}
       style={{
         position: 'fixed',

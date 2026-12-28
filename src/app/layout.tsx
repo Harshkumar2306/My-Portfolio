@@ -42,7 +42,6 @@ export const metadata: Metadata = {
 };
 
 import CanvasInteractivity from "./components/CanvasInteractivity";
-import CustomCursor from "./components/CustomCursorNew";
 
 export default function RootLayout({
   children,
@@ -52,7 +51,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jbMono.variable}`}>
       <body>
-        <CustomCursor />
         <CanvasInteractivity />
         {children}
       </body>
